@@ -2,70 +2,331 @@
 
 > PHP client for scraping full-text news articles from 1,000+ sources worldwide via Apify: switch on any sources, get one merged Laravel collection of typed articles.
 
-Key facts:
+Use it to collect recent articles from chosen outlets, languages or regions, with optional keyword and date filters and per-article analysis. `scrape()` blocks until all collector runs are done; `start()`, `wait()` and `results()` split it.
+
+## Quick facts
 - Package: `bitesizedinsights/global-news-scraper`
 - Install: `composer require bitesizedinsights/global-news-scraper`
-- PHP: ^8.3, Guzzle ^7 || ^8, illuminate/collections
-- Namespace: `GlobalNewsScraper`
-- Entry class: `GlobalNewsScraper\Client`
-- Auth: Apify API token, set via `Client::setApifyKey()`, falls back to env `APIFY_API_TOKEN` or `APIFY_TOKEN`
+- Requires: PHP ^8.3, `guzzlehttp/guzzle` ^7.0 || ^8.0, `illuminate/collections` ^11.0 || ^12.0
+- Namespace: `GlobalNewsScraper`, entry class `GlobalNewsScraper\Client`
 
-## Docs
-- [README](https://github.com/bitesizedinsights/global-news-scraper-php/blob/master/README.md): usage
-- [Actors](https://apify.com/bite-sized-insights): the underlying Apify collector Actors
+## Install and authenticate
+```bash
+composer require bitesizedinsights/global-news-scraper
+```
 
-## API
-- `Client::__construct(?Config $config = null, ?GuzzleHttp\ClientInterface $http = null, ?Closure $sleeper = null, ?Closure $onRetry = null)` - `$sleeper` waits between retries (tests)
-- `Client::setApifyKey(string $apiKey): static` - sets the Apify API key; without it `APIFY_API_TOKEN` or `APIFY_TOKEN` is read from the environment, and `MissingApiKeyException` is thrown on the first API call if neither is set
-- `Client::scrape(array|Collection|Source|SourceGroup|Collector $sources, ?string $searchQuery = null, DateTimeInterface|string|null $startDate = null, DateTimeInterface|string|null $endDate = null, ?int $limit = null, bool $withSentiment = false, bool $withTags = false, bool $withSummary = false, bool $with5w1h = false, bool $withLanguageDetection = false, bool $withFixText = false, ?int $runTimeout = null): ScrapeResult` - `$sources` is a `Source`, a `SourceGroup` (see Enums), a `Collector` or an array/collection mixing them (groups are expanded, duplicates removed; large groups start many billed collector runs, so check `plan()` and set `$limit`); maps sources back to collector Actors (fewest collectors, ties go to the country collector), runs them separately and concurrently, merges and deduplicates the articles by URL (ignoring `http`/`https`, `www.`, default ports, trailing slashes, in-page fragments, query parameter order and tracking parameters (`utm_*`, `fbclid`, `gclid` and similar); the first article is kept with its URL unchanged); `$searchQuery` (1-100 chars) keeps only articles whose title, text or URL contain the keyword; `$startDate`/`$endDate` (`YYYY-MM-DD` or date object) bound the publication date (start not in the future, end not older than 5 years and not before start); `$limit` (0 to 10000, 0 = unlimited, above 10000 throws like the Actors' maximum, null = Actor default 100) is the maximum per collector run, not for the merged result; `$withSentiment`, `$withTags`, `$withSummary`, `$with5w1h`, `$withLanguageDetection`, `$withFixText` add optional per-article analysis to `Article::$sentiment`, `$tags`, `$summary`, `$fiveW1h`, `$detectedLanguage`, `$fixedText` (raw `?array`, null unless requested and successful; typed accessors below)
-- `Client::start(<same arguments as scrape()>): RunBatch` - starts the runs of `plan()` without waiting; they keep running and are billed. A failed start never throws: `RunBatch::$errors` gets a `CollectorError` and the other handles are returned; a start that may have reached Apify is never repeated (after a 5xx, timeout or unreadable answer the run may exist without a handle). After the first 402 no further run is started (`Not started: ...`); `SpendingLimitException` is thrown only when not one run was started. `Config::$maxConcurrency` limits simultaneous start requests only, all started runs execute at once. Default Apify run time limit = `Config::$timeout`, as in `scrape()`
-- `Client::getRun(Run|string $run): Run` - one lookup (`GET /actor-runs/{id}`), no waiting. A bare ID needs a second request (`GET /acts/{actId}`, cached per client) to identify the collector; `ApiException` for unknown runs (code 404), for runs of an Actor that is no collector of this library, and for a missing or unknown status. A `Run` handle's collector is taken as it is
-- `Client::wait(RunBatch|Run|string|array|Collection $runs, ?int $timeout = null): RunBatch` - arrays/collections mix `Run` and ID strings, duplicates by ID used once; waits until all runs are final or the timeout (all runs together, seconds; null = `Config::$timeout`, 0 = one lookup per unfinished run, negative throws InvalidInputException) expires. Never aborts, never throws for a failed run or an expired timeout (check `isFinished()`/`isSuccessful()`); a failed lookup of a handle keeps the last state, sets `Run::$lookupError` and stops polling that run for this call; each unfinished run is looked up at least once, so the call can exceed `timeout`. Keeps the batch's start errors. Throws only for invalid input, a missing key or an unresolvable bare ID
-- `Client::results(RunBatch|Run|string|array|Collection $runs): ScrapeResult` - no waiting, no abort; merges and deduplicates like `scrape()` (earlier run wins). Failed/aborted/timed-out runs (`Actor run ended with status X[: reason]`), unfinished runs (`Actor run is not finished (status X): call wait() and read the results again`) and unreadable runs or datasets become `CollectorError` with `runId`, after the batch's start errors. An unfinished handle is looked up once. `SpendingLimitException` only when HTTP 402 occurred while reading and no article was read
-- Run IDs are validated (`A-Z a-z 0-9 _ ~ -`, 1 to 64) by `getRun()`, `wait()`, `results()` and `abort()` before any request (`InvalidInputException`)
-- `Client::abort(Run|string $run): void` - aborts an Apify run (`POST /actor-runs/{id}/abort`); throws `ApiException`/`RateLimitException`. When `Config::$timeout` expires, `scrape()` aborts every still pending run best effort (10 s max, no retries) and the collector error reads `Actor run did not finish within N seconds and was aborted` (without `and was aborted` if the abort failed); no abort for FAILED/ABORTED/TIMED-OUT runs, and for rate limits or connection errors only when they use up the timeout while polling
-- `Client::plan(array|Collection|Source|SourceGroup|Collector $sources): RunPlan[]` - the collector runs `scrape()` would start, no request is sent
-- `CostEstimator::estimate(RunPlan|array|Collection $plan, ?int $limit = null, PricingTier $tier = PricingTier::Free, bool $withSentiment = false, bool $withTags = false, bool $withSummary = false, bool $with5w1h = false, bool $withLanguageDetection = false, bool $withFixText = false): CostEstimate` (`GlobalNewsScraper\CostEstimator`, static) - estimate only, no request, prices built into this library version: upper bound with `$limit` articles per plan item (null = 100, 0 = unlimited, outside 0..10000 or a non-RunPlan item throws `InvalidInputException`). `DTO\CostEstimate` (final readonly): `PricingTier $tier`, `int $runs`, `float $startFeesUsd` ($0.0002 per run), `?int $maxArticles`, `?float $maxArticlesUsd`, `?float $maxAddOnsUsd`, `?float $maxTotalUsd` (the `max...` ones null when unlimited and the plan is not empty), `isBounded()`. Free tier per 1,000 articles: jp-en $1.00, id/id-en $1.20, es/fr/arab $1.40, sea $2.00, others $1.80; add-ons sentiment $0.20, tags $1.50, summary $2.50, 5W1H $4.00, language detection $0.10, fix text $1.25; Bronze -5%, Silver -15%, Gold/Platinum/Diamond -35% (start fee unchanged). The free-plan cap of 10 articles per run is not applied
-- `Config(string $baseUrl = 'https://api.apify.com/v2', int $timeout = 900, int $requestTimeout = 90, int $maxConcurrency = 2, int $maxRetries = 3, float $retryBaseDelay = 1.0, float $retryMaxDelay = 30.0, ?int $runTimeout = null)` - runTimeout is Apify's own run time limit in seconds, sent as the `timeout` query of the run-start POST only (never polling, abort or dataset requests); null = `timeout` (so the platform stops a run when the client gave up), 0 = send nothing and keep the Actor default, negative throws InvalidArgumentException; `scrape(..., ?int $runTimeout = null)` (last argument) overrides it per call (0 = Actor default, negative throws InvalidInputException); separate from `requestTimeout`;  retries use exponential backoff with jitter and honour `Retry-After` (seconds or HTTP date): 429, 5xx and connection failures are retried; the run-start POST only after a 429 or a failed connection, never after a 5xx or timeout (billing); `maxRetries: 0` disables retrying
-- Retry safety and time limit: the run-start POST is repeated only after a 429 or a connection failure that shows the request was never sent (cURL errors 5, 6, 7, 35, Guzzle 8 `ConnectTimeoutException`, or a non-timeout connection failure without a cURL code; on Guzzle 7 never after cURL error 28); `Retry-After` is honoured on 429 and 503 (above `retryMaxDelay` the error is thrown); 408 and other 4xx are never retried. `Config::$timeout` covers the run start, wait and retries of each collector run: a retry whose wait would pass it is skipped, each request timeout is cut to the time left plus 5 s, reading the results of a successful run keeps at least 30 s, and if polling fails because the time is used up the run is aborted best effort and the last request's error is thrown
-- Retry hook: the fourth `Client::__construct` argument `?Closure $onRetry` is called with a `RetryEvent` (`GlobalNewsScraper\DTO\RetryEvent`) before the wait of each retry; final readonly: `string $method`, `string $path` (IDs masked as `{id}`), `int $retry` (from 1), `int $maxRetries`, `float $delay`, `?int $status`, `?int $curlError`, `message(): string`; holds no token, query or body; what the callback throws is ignored. A `Retry-After` above `retryMaxDelay` is never clamped: the error is thrown at once.
-- DTOs (all `final readonly`; `Article`, `ScrapeResult`, `CollectorError`, `RunPlan`, `Run`, `RunBatch` implement JsonSerializable and have toArray() in the Actor's snake_case shape plus `collection` on Article, and fromArray(toArray()) restores them):
-  - `ScrapeResult`: entries: Collection<int, Article>, errors: Collection<int, CollectorError>; helpers hasErrors(), isComplete(); `toJson(int $flags = 0): string` (adds JSON_THROW_ON_ERROR and JSON_INVALID_UTF8_SUBSTITUTE); `saveTo(string $path, ?ExportFormat $format = null, bool $overwrite = false): void` (atomic write to a local path in an existing directory; format from .json/.jsonl/.ndjson/.csv else `InvalidInputException`; an existing file or symlink throws `ExportException` without `$overwrite`, overwriting keeps permissions and replaces a symlink; JSON = entries and errors, JSONL and CSV = articles only; CSV: all fields quoted, CRLF, no escape character, arrays as JSON, UTF-8 without BOM, NUL removed, formula-like cells prefixed with `'`); `onlyArticles(): ScrapeResult`; `since(DateTimeInterface|string $since, bool $keepUndated = false, ?DateTimeZone $assumedTimeZone = null): ScrapeResult` (client-side, publishedAt() >= since, undated dropped by default, non ISO 8601 string throws `InvalidInputException`); `groupByCollection(): Collection<string, ScrapeResult>` (articles and errors per collector key, error-only groups last); filters return new objects, keep errors, never change the original
-  - `Article` (`fromArray(array, ?string $collection = null)`, collection falls back to the array's `collection` key): url: string, collection: string (collector key, e.g. `us`), title: ?string, authors: string[], datePublish: ?string, description: ?string, text: string, language: ?string, imageUrl: ?string, sourceDomain: string, type: ArticleType, error: ?string (deprecated: reserved by the Actors, always null; failed articles are omitted, failed runs are in `ScrapeResult::$errors`); helpers isArticle(), hasEnrichment(), `publishedAt(?DateTimeZone $assumedTimeZone = null): ?DateTimeImmutable` (strict ISO 8601 only: `YYYY-MM-DD[(T| )HH:MM[:SS[.f]][Z|±HH[[:]MM]]]`; offset kept, without one wall-clock time in `$assumedTimeZone`, default UTC; null for missing, empty, relative, free-text, ambiguous, abbreviated-zone or impossible values)
-  - Typed add-on accessors of `Article` (namespace `GlobalNewsScraper\DTO\Enrichment`, all final readonly; null without a result or with an unknown shape, never throw; missing or wrongly typed optional values are null; raw arrays are unchanged, a non-array add-on value hydrates as null): `sentimentResult(): ?Sentiment` (label: SentimentLabel Positive/Neutral/Negative, confidence: ?float, scores: ?SentimentScores with ?float positive, neutral, negative, compound, method: ?string), `tagsResult(): ?Tags` (tags: string[], model: ?string), `summaryResult(): ?Summary` (text: string, originalLength: ?int, summaryLength: ?int, compressionRatio: ?float, model: ?string), `fiveW1hResult(): ?FiveW1h` (who, what, when, where, why, how: ?FiveW1hAnswer with answer: ?string and confidence: ?float, model: ?string; only for texts of 50+ characters), `detectedLanguageResult(): ?DetectedLanguage` (language: string, confidence: ?float, candidates: LanguageProbability[] with language and probability, method: ?string), `fixedTextResult(): ?FixedText` (text: string, changed: ?bool, false = nothing to repair and not billed, method: ?string)
-  - `CollectorError`: collector: Collector, message: string, runId: ?string (Apify run ID when known, e.g. for `Client::abort()`; toArray() emits `runId` only when set), statusMessage: ?string (Actor's own reason of a failed run, raw, max 2000 chars; toArray() emits it only when set)
-  - `RunPlan`: collector: Collector, sources: Source[]
-  - `Run` (handle of one collector run): collector: Collector, id: string, status: ?RunStatus (null only when a start answer had no known status), defaultDatasetId: ?string, startedAt: ?string, finishedAt: ?string, statusMessage: ?string (raw, max 2000 chars), lookupError: ?string (set by wait()); helpers isFinished(), isSuccessful()
-  - `RunBatch`: runs: Collection<int, Run> (plan order), errors: Collection<int, CollectorError> (collectors without a handle); runIds(): string[], hasErrors(), isFinished() (no run pending), isSuccessful() (no errors and every run succeeded)
-- `Results` (`GlobalNewsScraper\Results`, final class, static methods only; for the `ScrapeResult` of `scrape()` and `results()`): `countsByCollector(ScrapeResult $result, array|Collection $plan = []): array<string, int>` (per collector key; with `RunPlan[]` from `plan()` every planned collector in plan order, also 0, then unplanned ones with articles; a non-RunPlan item throws `InvalidInputException`), `countsByDomain(ScrapeResult $result): array<string, int>` (per `Article::$sourceDomain`, lower-cased, without `www.` and trailing dot, empty ones left out). Index methods take the plan (`RunPlan[]` or Collection from `plan()`; a collector listed twice counts once, positions are in that deduplicated list): `inputCount(plan): int`, `missingIndexes(ScrapeResult, plan): list<int>` (1-based positions of collectors without any article: failed, empty, all duplicates, or not passed to `results()`), `isComplete(ScrapeResult, plan): bool` (every planned collector has an article; not `ScrapeResult::isComplete()`, which only means no error), `failedCollectors(ScrapeResult, plan): list<Collector>` (has a CollectorError, in `results()` also unfinished/unreadable runs), `emptyCollectors(ScrapeResult, plan): list<Collector>` (no article and no error; runs not passed to `results()` appear here too). `unprocessed(ScrapeResult, plan, ?RunBatch $batch = null): list<Source>` = sources of the collectors with a CollectorError (not the empty ones), each once, in plan order, may be empty (`scrape()` rejects that); with a batch (the one returned by `wait()`) collectors with an unfinished or succeeded run are left out, without it they are included; an error does not prove nothing ran or was billed (check `runId`, Apify Console), `plan()` of the retry list may choose other collectors, no dedupe across two results. Store the plan with the `RunBatch`: the batch keeps no sources or full plan order. No per-`Source` counts or matching exists: articles name no source, sources share hosts, outlets use several hosts, the Actors publish no host map, and even a single-source run may include sources unknown to this library version. Counts are of the deduplicated result; fewer articles than `limit` (filters, free-plan/test cap of 10, max charge per run, run time limit, used-up free runs) can come with a successful run and no `CollectorError`
-- Enums:
-  - `Source`: one case per news outlet (1,000+), value is the Actor input key, e.g. NewYorkTimes ('new_york_times'); label(), collectors()
-  - `Collector`: Es, Fr, Id, JpEn, Latam, Mx, Sea, Uk, Us, Arab, TwEn, Ng, Scandinavian, Jp, KrKo, Th, Vn, Pl, Tr, It, De, Au, Br, Ca, Ch, IdEn, Il, IlEn, In, InEn, KrEn, Nl, Ph, Tw, InFinance, UkFinance, UkTech, UsFinance, UsTech, Defense, EnergyClimate, StartupsVc, SupplyChain, Biopharma, Insurance, Marketing, SportsBusiness; value is the collection key (`jp-en`); actorId() (public Apify Actor ID `bite-sized-insights/<slug>`), sources(), actorName() (source-repo name `news-collector-<value>`, e.g. `news-collector-us`), isRegional()
-  - `SourceGroup` (26 cases, value is the language code): All ('all', every source), English ('en'), Spanish ('es'), French ('fr'), Portuguese ('pt'), Indonesian ('id'), Arabic ('ar'), Danish ('da'), Norwegian ('no'), Swedish ('sv'), Japanese ('ja'), Korean ('ko'), Thai ('th'), Vietnamese ('vi'), Polish ('pl'), Turkish ('tr'), Italian ('it'), German ('de'), Dutch ('nl'), Hebrew ('he'), Hindi ('hi'), Chinese ('zh', Traditional/Taiwan), Tagalog ('tl'), Ilocano ('ilo'), Hiligaynon ('hil'), Bikol ('bcl'); `label()` returns the display name (`All sources` for All, otherwise the case name, e.g. `Spanish`); `sources()` returns the group's `Source` list in `Source` order
-  - `PricingTier`: Free ('FREE'), Bronze, Silver, Gold, Platinum, Diamond ('DIAMOND')
-  - `ExportFormat`: Json ('json'), Jsonl ('jsonl'), Csv ('csv')
-  - `ArticleType`: Article ('article'), Video ('video'), Audio ('audio')
-  - `RunStatus`: Ready ('READY'), Running ('RUNNING'), Succeeded ('SUCCEEDED'), Failed ('FAILED'), Aborting ('ABORTING'), Aborted ('ABORTED'), TimingOut ('TIMING-OUT'), TimedOut ('TIMED-OUT'); isFinished(), isFailure()
-- Exceptions: `ExportException` (extends RuntimeException; `saveTo()` could not write), `InvalidInputException` (extends InvalidArgumentException; empty or non-Source sources, an invalid option or a malformed run ID; thrown before any request), `MissingApiKeyException` (extends ApiException), `ApiException` (`$runId` when known, `$statusMessage` = the Actor's reason of a failed run; the message then reads `Actor run ended with status X: <reason>`, control characters stripped, reason capped at 500 chars), `RateLimitException` (retryAfter), `SpendingLimitException` (extends ApiException; HTTP 402, never retried, code 402, `$errorType` = Apify error type or null; in `scrape()` no further collector run starts after the first 402, skipped ones become `CollectorError` `Not started: ...`; partial articles are returned with CollectorError entries saying `Apify spending limit reached (HTTP 402)`, and only when no article was collected at all `scrape()` throws it). Failing collector runs are not thrown but returned in `ScrapeResult::$errors`. Exception messages never contain the request URL, query string, headers or raw response body: they read `Apify API request failed (HTTP 502): <Apify error type>: <Apify error message>` (parsed from the JSON error body, parts capped at 500 chars; without a usable body just `Apify API request failed (HTTP 502)`), transport failures `Apify API request failed: connection error|timed out (ConnectException)`, 429 `Apify API rate limit reached (retry after N seconds)`, 402 `Apify spending limit reached (HTTP 402): <message>`. The raw body (control characters stripped, max 2000 chars) is `ApiException::$responseBody` (`?string`, last optional constructor parameter, also on RateLimitException/SpendingLimitException); `getPrevious()` is the Guzzle exception whose message contains the URL.
+- The Apify API token is set only with `Client::setApifyKey(string $apiKey): static`. There is no constructor argument and no `Config` property for it.
+- Without `setApifyKey()` the token is read lazily from `APIFY_API_TOKEN`, then `APIFY_TOKEN`. If both are unset or empty, `GlobalNewsScraper\Exception\MissingApiKeyException` is thrown on the first API call, before any HTTP request.
 
-## Example
+## Minimal example
 ```php
 use GlobalNewsScraper\Client;
+use GlobalNewsScraper\DTO\RunBatch;
 use GlobalNewsScraper\Source;
 
 $client = (new Client())->setApifyKey(getenv('APIFY_API_TOKEN'));
-$result = $client->scrape([Source::NewYorkTimes, Source::BbcNews]);
-$result->entries->groupBy('collection')->map->count(); // ['us' => 12, 'uk' => 9]
+$result = $client->scrape([Source::NewYorkTimes, Source::BbcNews], limit: 20);
+$result->entries->groupBy('collection')->map->count(); // e.g. ['us' => 12, 'uk' => 9]
 
 // Async: start, store the handles, read later
 $batch = $client->start([Source::NewYorkTimes, Source::BbcNews]);
 $stored = json_encode($batch);
-$batch = $client->wait(GlobalNewsScraper\DTO\RunBatch::fromArray(json_decode($stored, true)), 300);
+$batch = $client->wait(RunBatch::fromArray(json_decode($stored, true)), 300);
 if ($batch->isFinished()) {
     $result = $client->results($batch);
 }
 ```
-- `Source::fromLabel(string $label): ?Source` - whole display name, case-insensitive, surplus white space ignored; null for no match or several matches (some labels belong to two sources, e.g. `The Guardian`; a single exact-case match wins); no accent folding
-- `Source::search(string $query): Source[]` - case-insensitive literal substring of the label or value; exact label matches first, then case order; blank query gives []; both only find enabled sources (the `Source` cases)
-- `SourceGroup::sources(): Source[]` and `Source::language(): SourceGroup` - every source has exactly one language group
-- The full list of all sources (one `Source` case each, with display name via `Source::label()`) is the generated `src/Source.php` (case name = value) plus `src/SourceMap.php` (`LABELS`, `BY_COLLECTOR`); the README section "News Sources and Collectors Included" lists the collectors with outlet counts. They are regenerated by `scripts/generate-sources.php` from the `apify-news-scraper` repo, so no separate `llm-sources.txt` exists
+
+## Client API
+- `Client::__construct(?Config $config = null, ?GuzzleHttp\ClientInterface $http = null, ?Closure $sleeper = null, ?Closure $onRetry = null)`
+  - `$sleeper` (`(Closure(float): void)|null`): Waits the given seconds between retries; replaced in tests.
+  - `$onRetry` (`(Closure(RetryEvent): void)|null`): Called before the wait of each retry, for logging. What it throws is ignored.
+- `Client::setApifyKey(string $apiKey): static` - Set the Apify API key. Without it, `APIFY_API_TOKEN` or `APIFY_TOKEN` from the environment is used.
+- `Client::scrape(Illuminate\Support\Collection|Source|SourceGroup|Collector|array $sources, ?string $searchQuery = null, DateTimeInterface|string|null $startDate = null, DateTimeInterface|string|null $endDate = null, ?int $limit = null, bool $withSentiment = false, bool $withTags = false, bool $withSummary = false, bool $with5w1h = false, bool $withLanguageDetection = false, bool $withFixText = false, ?int $runTimeout = null): ScrapeResult` - Scrape the given news sources. Each source is mapped back to its collector Actor, the collectors run separately (up to `Config::$maxConcurrency` at a time) and their articles are merged and deduplicated by URL. Every article carries the key of its collector in `collection`.
+  - `$sources` (`array<mixed>|Collection<array-key, mixed>|Source|SourceGroup|Collector`): Sources to scrape.
+  - `$searchQuery` (`string|null`): Keep only articles whose title, text or URL contain this keyword (1 to 100 characters). Filtering may process more articles than it returns.
+  - `$startDate` (`DateTimeInterface|string|null`): Only articles published on or after this day (`YYYY-MM-DD` or a date object, not in the future).
+  - `$endDate` (`DateTimeInterface|string|null`): Only articles published on or before this day (`YYYY-MM-DD` or a date object, not older than 5 years).
+  - `$limit` (`int|null`): Maximum articles per collector run, 0 to 10000 (0 = unlimited). Null keeps the Actor default of 100. The limit applies to each run, not to the merged result, and the Actors may process more articles than they return when other filters are set.
+  - `$withSentiment` (`bool`): Add a sentiment score to each article (`Article::$sentiment`).
+  - `$withTags` (`bool`): Add category tags to each article (`Article::$tags`).
+  - `$withSummary` (`bool`): Add a compact summary to each article (`Article::$summary`).
+  - `$with5w1h` (`bool`): Add a who, what, when, where, why and how extraction (`Article::$fiveW1h`).
+  - `$withLanguageDetection` (`bool`): Detect the language from the text (`Article::$detectedLanguage`); `Article::$language` keeps the value declared by the source.
+  - `$withFixText` (`bool`): Repair broken text such as mojibake (`Article::$fixedText`); `Article::$text` stays unchanged.
+  - `$runTimeout` (`int|null`): Apify time limit of each collector run in seconds for this call, overriding `Config::$runTimeout`. Null = the config value (default: `Config::$timeout`), 0 = send nothing and keep the Actor's own default. Negative values throw.
+  - Throws: `InvalidInputException`; `MissingApiKeyException`
+- `Client::start(Illuminate\Support\Collection|Source|SourceGroup|Collector|array $sources, ?string $searchQuery = null, DateTimeInterface|string|null $startDate = null, DateTimeInterface|string|null $endDate = null, ?int $limit = null, bool $withSentiment = false, bool $withTags = false, bool $withSummary = false, bool $with5w1h = false, bool $withLanguageDetection = false, bool $withFixText = false, ?int $runTimeout = null): RunBatch` - Start the collector runs `scrape()` would start and return their handles without waiting; the runs keep going on Apify and are billed. Takes the arguments of `scrape()`. Keep the returned batch (`toArray()`).
+  - `$sources` (`array<mixed>|Collection<array-key, mixed>|Source|SourceGroup|Collector`): As for `scrape()`.
+  - `$runTimeout` (`int|null`): As for `scrape()`; by default Apify stops each run after `Config::$timeout`.
+  - Throws: `InvalidInputException`; `MissingApiKeyException`; `SpendingLimitException` only when the limit was reached and not a single run was started
+- `Client::getRun(Run|string $run): Run` - Look a run up once, without waiting for it. With a `Run` handle this is one request. With a bare run ID the collector is identified through the run's Actor (a second request), and runs of any other Actor are refused.
+  - Throws: `InvalidInputException` when the run ID has characters no Apify ID has; `ApiException` when the run cannot be read (HTTP 404 = unknown ID) or is not a collector run; `RateLimitException`; `SpendingLimitException`; `MissingApiKeyException`
+- `Client::wait(RunBatch|Run|Illuminate\Support\Collection|array|string $runs, ?int $timeout = null): RunBatch` - Wait until the runs reach a final status, successful or not, or the timeout expires. Never aborts a run, so you can call it again with the returned batch.
+  - `$runs` (`RunBatch|Run|string|array<mixed>|Collection<array-key, mixed>`): A batch, or handles and/or bare run IDs (see `getRun()`).
+  - `$timeout` (`int|null`): Seconds to wait for all runs together; null = `Config::$timeout`, 0 = look each unfinished run up once.
+  - Returns: The updated handles in the given order, with the errors of the given batch.
+  - Throws: `InvalidInputException` for an invalid run ID or a negative timeout, before any request; `ApiException` when the collector of a bare run ID cannot be determined; `RateLimitException`; `SpendingLimitException`; `MissingApiKeyException`
+- `Client::results(RunBatch|Run|Illuminate\Support\Collection|array|string $runs): ScrapeResult` - Read the articles of finished runs, merged and deduplicated exactly like the result of `scrape()`: of duplicates the article of the earlier run is kept. Does not wait and never aborts or starts a run.
+  - `$runs` (`RunBatch|Run|string|array<mixed>|Collection<array-key, mixed>`): As for `wait()`.
+  - Throws: `InvalidInputException` for an invalid run ID, before any request; `ApiException` when the collector of a bare run ID cannot be determined; `RateLimitException`; `SpendingLimitException` also when HTTP 402 stopped the reading and not a single article was read; `MissingApiKeyException`
+- `Client::plan(Illuminate\Support\Collection|Source|SourceGroup|Collector|array $sources): list<RunPlan>` - Show which collector runs `scrape()` would start for these sources. Sends no request.
+  - `$sources` (`array<mixed>|Collection<array-key, mixed>|Source|SourceGroup|Collector`): As for `scrape()`.
+  - Throws: `InvalidInputException`
+- `Client::abort(Run|string $run): void` - Aborts an Apify run (`POST /actor-runs/{id}/abort`), e.g. one that is still running after a timeout.
+  - Throws: `InvalidInputException` when the run ID has characters no Apify ID has; `ApiException`; `RateLimitException`; `SpendingLimitException`; `MissingApiKeyException`
+- `CostEstimator::estimate(RunPlan|Illuminate\Support\Collection|array $plan, ?int $limit = null, PricingTier $tier = PricingTier::Free, bool $withSentiment = false, bool $withTags = false, bool $withSummary = false, bool $with5w1h = false, bool $withLanguageDetection = false, bool $withFixText = false): CostEstimate` (static) - Upper bound of the charges when every run returns `$limit` articles and every requested add-on succeeds on each. Real costs are usually lower: runs can return fewer articles, add-ons are only billed where they succeed and text fixing only for repaired articles. `Client::scrape()` bills duplicates it removes, too; they are within the limit of their run.
+  - `$plan` (`RunPlan|array<mixed>|Collection<array-key, mixed>`): One `RunPlan` or the list of `Client::plan()`; every item counts as one run.
+  - `$limit` (`int|null`): As for `scrape()`: per run, null = Actor default 100, 0 = unlimited (no upper bound).
+  - Throws: `InvalidInputException` for a plan item that is no `RunPlan` or a limit outside of 0 to 10000
+- `Results::inputCount(Illuminate\Support\Collection|array $plan): int` (static) - Number of collector runs in the plan; a collector listed twice counts once.
+  - `$plan` (`array<mixed>|Collection<array-key, mixed>`): `RunPlan` objects, as returned by `Client::plan()`.
+  - Throws: `InvalidInputException` when the plan holds anything but `RunPlan` objects
+- `Results::missingIndexes(ScrapeResult $result, Illuminate\Support\Collection|array $plan): list<int>` (static) - 1-based positions in the plan of the collectors without any article in the result, in ascending order: failed runs, successful runs without an article, collectors whose articles are all duplicates of an earlier run, and collectors whose run was not passed to `Client::results()`. A collector with at least one article is not listed, however few it has.
+  - `$plan` (`array<mixed>|Collection<array-key, mixed>`): As for `inputCount()`.
+  - Throws: `InvalidInputException`
+- `Results::isComplete(ScrapeResult $result, Illuminate\Support\Collection|array $plan): bool` (static) - True when every planned collector has at least one article (an empty plan is complete). This is not `ScrapeResult::isComplete()`, which is true when there is no error, even if collectors returned nothing. It does not mean that every source, or every matching article, is in the result.
+  - `$plan` (`array<mixed>|Collection<array-key, mixed>`): As for `inputCount()`.
+  - Throws: `InvalidInputException`
+- `Results::failedCollectors(ScrapeResult $result, Illuminate\Support\Collection|array $plan): list<Collector>` (static) - Planned collectors with a `CollectorError`, in plan order: failed or not started, and with `Client::results()` also unfinished or unreadable runs. If you merged several results yourself, such a collector can have articles.
+  - `$plan` (`array<mixed>|Collection<array-key, mixed>`): As for `inputCount()`.
+  - Throws: `InvalidInputException`
+- `Results::emptyCollectors(ScrapeResult $result, Illuminate\Support\Collection|array $plan): list<Collector>` (static) - Planned collectors with neither an article nor a `CollectorError`, in plan order. After `scrape()` their runs succeeded but added nothing: no article, or only duplicates of an earlier run. After `Client::results()` this holds only if you passed it all runs of the plan: a run you left out is listed here too.
+  - `$plan` (`array<mixed>|Collection<array-key, mixed>`): As for `inputCount()`.
+  - Throws: `InvalidInputException`
+- `Results::unprocessed(ScrapeResult $result, Illuminate\Support\Collection|array $plan, ?RunBatch $batch = null): list<Source>` (static) - Sources of the collectors with a `CollectorError`, in plan order, to pass to another `scrape()` or `start()`. The list can be empty, which both reject. Collectors without an article and without an error are not included: their runs may well have succeeded, and another run is billed again. `plan()` of the returned sources may pick other collectors than before for sources that several collectors offer.
+  - `$plan` (`array<mixed>|Collection<array-key, mixed>`): As for `inputCount()`.
+  - Throws: `InvalidInputException`
+- `Results::countsByCollector(ScrapeResult $result, Illuminate\Support\Collection|array $plan = []): array<string, int>` (static) - Number of articles per collector key (`us`, `jp-en`, ...).
+  - `$plan` (`array<mixed>|Collection<array-key, mixed>`): `RunPlan` objects, as returned by `Client::plan()`.
+  - Throws: `InvalidInputException` when the plan holds anything but `RunPlan` objects
+- `Results::countsByDomain(ScrapeResult $result): array<string, int>` (static) - Number of articles per host of the article URL, in the order of the entries. Hosts are lower-cased, without a leading `www.` or a trailing dot; other subdomains stay separate. Articles without a host are not counted.
+- `$sources` is a `Source`, a `SourceGroup`, a `Collector` or an array or collection mixing them: groups are expanded and duplicates removed. Each source is mapped back to a collector Actor (fewest collectors; ties go to the country collector, then the one with fewer sources). Large groups start many billed collector runs: check `plan()` and set `$limit`.
+- Merged articles are deduplicated by URL, ignoring `http`/`https`, `www.`, default ports, trailing slashes, in-page fragments, query parameter order and tracking parameters (`utm_*`, `fbclid`, `gclid` and similar); the first article is kept with its URL unchanged.
+- `start()`: a failed start does not throw, `RunBatch::$errors` gets a `CollectorError` and the other handles are returned. A start that may have reached Apify is never repeated (after a 5xx, timeout or unreadable answer the run may exist without a handle). After the first 402 no further run is started. `Config::$maxConcurrency` limits simultaneous start requests only; all started runs execute at once.
+- `wait()`: arrays and collections may mix `Run` and ID strings, duplicate IDs are used once. It never aborts and does not throw for a failed run or an expired timeout (check `isFinished()` and `isSuccessful()`). A failed lookup keeps the last state, sets `Run::$lookupError` and stops polling that run for this call; each unfinished run is looked up at least once, so a call can exceed `timeout`. The batch's start errors are kept.
+- `results()`: no waiting, no abort; the earlier run wins on duplicates. Failed, unfinished and unreadable runs or datasets become a `CollectorError` with `runId`, after the batch's start errors.
+- Run IDs (1 to 64 of `A-Z a-z 0-9 _ ~ -`) are validated before any request (`InvalidInputException`).
+- `CostEstimator` is an estimate only: prices are built into this library version and can differ from the current ones on Apify; the free-plan article cap is not applied.
+- `Results` compares a `ScrapeResult` with the plan, so store the plan with the `RunBatch`. There are no per-`Source` counts: articles name no source. Counts are of the deduplicated result; a successful run can return fewer articles than `limit`.
+
+## Input mapping
+| PHP argument | Actor input key | Sent when |
+|---|---|---|
+| `$sources` | one boolean per source of the collector, the key is `Source::$value` (true = switched on) | always |
+| `$searchQuery` (trimmed, 1 to 100 characters) | `search_query` | not null |
+| `$startDate`, `$endDate` (`YYYY-MM-DD`) | `start_date`, `end_date` | not null |
+| `$limit` (0 to 10000, 0 = unlimited) | `limit` (per collector run) | not null (the Actor default is 100) |
+| `$withSentiment`, `$withTags`, `$withSummary`, `$with5w1h` | `with_sentiment`, `with_tags`, `with_summary`, `with_5w1h` | true |
+| `$withLanguageDetection`, `$withFixText` | `with_language_detection`, `with_fix_text` | true |
+| `$runTimeout` | not an input key: `timeout` query (seconds) of each run start | resolved value above 0 |
+
+## Result objects
+- `Article` (final readonly, JsonSerializable)
+  - Properties: `url: string`, `collection: string`, `title: ?string`, `authors: list<string>`, `datePublish: ?string`, `description: ?string`, `text: string`, `language: ?string`, `imageUrl: ?string`, `sourceDomain: string`, `type: ArticleType`, `sentiment: array<mixed>|null`, `tags: array<mixed>|null`, `summary: array<mixed>|null`, `fiveW1h: array<mixed>|null`, `detectedLanguage: array<mixed>|null`, `fixedText: array<mixed>|null`, `error: string|null`
+    - `collection`: Key of the collector that returned the article, e.g. `us` or `jp-en`.
+    - `sentiment`: Set when sentiment was requested and succeeded.
+    - `tags`: Set when tags were requested and succeeded.
+    - `summary`: Set when a summary was requested and succeeded.
+    - `fiveW1h`: Set when 5W1H was requested and succeeded.
+    - `detectedLanguage`: Set when language detection was requested and succeeded.
+    - `fixedText`: Set when text fixing was requested and succeeded.
+    - `error`: Deprecated: reserved by the Actors and always null; failed articles are left out of the dataset and failed runs are in `ScrapeResult::$errors`. Kept for compatibility.
+  - Methods: `static fromArray(array $data, ?string $collection = null): Article`, `hasEnrichment(): bool`
+  - `toArray(): array<string, mixed>` - The article in the Actor's dataset field names, plus `collection`; `fromArray()` restores it.
+  - `isArticle(): bool` - Video and audio pages have little or no text; filter on this to keep articles only.
+  - `publishedAt(?DateTimeZone $assumedTimeZone = null): ?DateTimeImmutable` - `$datePublish` as a date. The Actors send ISO 8601, with or without a UTC offset, as the page states it. Null when there is no date, or for anything but a complete ISO 8601 date (`2026-02-15`, or with a time such as `2026-02-15T10:30:00.5+09:00`): empty, relative, free-text, ambiguous (`02/03/2026`, `10:30 EST`) and impossible dates (`2026-02-30`).
+  - `sentimentResult(): ?Sentiment` - Typed `$sentiment`; null without a result or with an unknown shape.
+  - `tagsResult(): ?Tags` - Typed `$tags`; null without a result or with an unknown shape.
+  - `summaryResult(): ?Summary` - Typed `$summary`; null without a result or with an unknown shape.
+  - `fiveW1hResult(): ?FiveW1h` - Typed `$fiveW1h`; null without a result or with an unknown shape.
+  - `detectedLanguageResult(): ?DetectedLanguage` - Typed `$detectedLanguage`; null without a result or with an unknown shape.
+  - `fixedTextResult(): ?FixedText` - Typed `$fixedText`; null without a result or with an unknown shape.
+- `CollectorError` (final readonly, JsonSerializable) - A collector run that failed, was not started or has no results yet. The other collectors' articles are still returned. `runId` is the Apify run when known, so it can be inspected or passed to `Client::abort()`. `statusMessage` is the Actor's own reason of a failed run when it gave one (already part of `message`, capped at 500 characters there).
+  - Properties: `collector: Collector`, `message: string`, `runId: ?string`, `statusMessage: ?string`
+  - Methods: `static fromArray(array $data): CollectorError`, `toArray(): array{collector: string, message: string, runId?: string, statusMessage?: string}`
+- `CostEstimate` (final readonly) - Estimated charges of a run plan in US dollars, see `CostEstimator`. Not a quote: only Apify's bill counts. The `max...` values are upper bounds and null when the article number is unlimited.
+  - Properties: `tier: PricingTier`, `runs: int`, `startFeesUsd: float`, `maxArticles: int|null`, `maxArticlesUsd: float|null`, `maxAddOnsUsd: float|null`, `maxTotalUsd: float|null`
+    - `runs`: Number of collector runs.
+    - `startFeesUsd`: Start fees of all runs.
+    - `maxArticles`: Most articles all runs together can return.
+    - `maxArticlesUsd`: Article price of `$maxArticles`.
+    - `maxAddOnsUsd`: Requested add-ons on all of `$maxArticles`; 0 without add-ons.
+    - `maxTotalUsd`: Start fees, articles and add-ons.
+  - Methods: `isBounded(): bool`
+- `Enrichment\DetectedLanguage` (final readonly) - Result of `withLanguageDetection`, read from `Article::$detectedLanguage`.
+  - Properties: `language: string`, `confidence: float|null`, `candidates: list<LanguageProbability>`, `method: ?string`
+    - `language`: Language code of the most likely language, e.g. `en` or `zh-tw`.
+    - `confidence`: 0 to 1.
+    - `candidates`: All candidate languages, the most likely first.
+  - `static tryFromArray(array $data): ?DetectedLanguage` - Null when `$data` has no `language` string. Incomplete entries of `all_languages` are left out.
+- `Enrichment\FiveW1h` (final readonly) - Result of `with5w1h`, read from `Article::$fiveW1h`. A question the result does not hold is null.
+  - Properties: `who: ?FiveW1hAnswer`, `what: ?FiveW1hAnswer`, `when: ?FiveW1hAnswer`, `where: ?FiveW1hAnswer`, `why: ?FiveW1hAnswer`, `how: ?FiveW1hAnswer`, `model: ?string`
+  - `static tryFromArray(array $data): ?FiveW1h` - Null when the `result` object of `$data` holds none of the six questions.
+- `Enrichment\FiveW1hAnswer` (final readonly) - One of the six 5W1H answers.
+  - Properties: `answer: string|null`, `confidence: float|null`
+    - `answer`: Null when the text does not answer the question, or the value is not a string.
+    - `confidence`: 0 to 1.
+  - Methods: `static fromArray(array $data): FiveW1hAnswer`
+- `Enrichment\FixedText` (final readonly) - Result of `withFixText`, read from `Article::$fixedText`.
+  - Properties: `text: string`, `changed: bool|null`, `method: ?string`
+    - `text`: The checked text; the same as the input when nothing needed repair.
+    - `changed`: True when the text was repaired (only these are billed).
+  - `static tryFromArray(array $data): ?FixedText` - Null when `$data` has no `fixed_text` string.
+- `Enrichment\LanguageProbability` (final readonly) - One candidate language of the language detection.
+  - Properties: `language: string`, `probability: float`
+- `Enrichment\Sentiment` (final readonly) - Result of `withSentiment`, read from `Article::$sentiment`.
+  - Properties: `label: SentimentLabel`, `confidence: float|null`, `scores: ?SentimentScores`, `method: ?string`
+    - `confidence`: 0 to 1; for VADER the absolute value of the compound score.
+  - `static tryFromArray(array $data): ?Sentiment` - Null when `$data` has no known `sentiment` label.
+- `Enrichment\SentimentScores` (final readonly) - VADER scores: `positive`, `neutral` and `negative` are shares from 0 to 1, `compound` goes from -1 to 1. A score that is missing or not a number is null.
+  - Properties: `positive: ?float`, `neutral: ?float`, `negative: ?float`, `compound: ?float`
+  - Methods: `static fromArray(array $data): SentimentScores`
+- `Enrichment\Summary` (final readonly) - Result of `withSummary`, read from `Article::$summary`.
+  - Properties: `text: string`, `originalLength: int|null`, `summaryLength: int|null`, `compressionRatio: float|null`, `model: ?string`
+    - `originalLength`: Length of the summarized text in characters.
+    - `summaryLength`: Length of the summary in characters.
+    - `compressionRatio`: Summary length divided by the original length.
+  - `static tryFromArray(array $data): ?Summary` - Null when `$data` has no `summary` string.
+- `Enrichment\Tags` (final readonly) - Result of `withTags`, read from `Article::$tags`.
+  - Properties: `tags: list<string>`, `model: ?string`
+    - `tags`: Category tags, most relevant first; may be empty.
+  - `static tryFromArray(array $data): ?Tags` - Null when `$data` has no `tags` list. Entries that are not strings are left out.
+- `RetryEvent` (final readonly) - A failed API request the client is about to repeat, passed to the `$onRetry` callback of the `Client`. It is safe to log: it holds no token, query, request or response body, and the IDs in the path are masked.
+  - Properties: `method: string`, `path: string`, `retry: int`, `maxRetries: int`, `delay: float`, `status: int|null`, `curlError: int|null`
+    - `method`: HTTP method.
+    - `path`: API path with IDs masked, such as `/actor-runs/{id}`.
+    - `retry`: Number of the coming retry, starting at 1.
+    - `maxRetries`: The most retries of this request.
+    - `delay`: Seconds the client waits before this retry.
+    - `status`: HTTP status of the failed request; null without an HTTP error response.
+    - `curlError`: cURL error number of a failure without an HTTP status, when known.
+  - `message(): string` - One log line, such as `Retry 1/3 of GET /actor-runs/{id} in 1.0 s after HTTP 503`.
+- `Run` (final readonly, JsonSerializable) - Handle of one collector run on Apify. Store it (`toArray()`) or its `$id` to look the run up, collect its results or abort it later.
+  - Properties: `collector: Collector`, `id: string`, `status: RunStatus|null`, `defaultDatasetId: ?string`, `startedAt: ?string`, `finishedAt: ?string`, `statusMessage: string|null`, `lookupError: string|null`
+    - `status`: Status at the last answer of Apify; null only when the run was started but the answer held no known status (`Client::getRun()` looks it up).
+    - `statusMessage`: The Actor's own status text, raw, capped at 2000 characters.
+    - `lookupError`: Why `Client::wait()` could not read the run; the other fields then show the last known state. Null after a successful lookup.
+  - Methods: `withLookupError(string $message): Run`, `static fromArray(array $data): Run`, `isSuccessful(): bool`, `toArray(): array<string, string|null>`
+  - `isFinished(): bool` - True once the run reached a final status, successful or not.
+- `RunBatch` (final readonly, JsonSerializable) - The collector runs of one `Client::start()` call, in `plan()` order. Store it (`toArray()`) to collect the results later, also in another process.
+  - Properties: `runs: Collection<int, Run>`, `errors: Collection<int, CollectorError>`
+    - `runs`: Runs that exist on Apify. They are billed.
+    - `errors`: Collectors for which no run handle was obtained.
+  - Methods: `static fromArray(array $data): RunBatch`, `runIds(): list<string>`, `hasErrors(): bool`, `toArray(): array{runs: list<array<string, string|null>>, errors: list<array<string, string>>}`
+  - `isFinished(): bool` - True when no run is pending any more. Runs may have failed and collectors may not have started.
+  - `isSuccessful(): bool` - True when every collector got a run and every run succeeded.
+- `RunPlan` (final readonly, JsonSerializable) - One collector run: the collector Actor and the sources switched on for it.
+  - Properties: `collector: Collector`, `sources: list<Source>`
+  - Methods: `static fromArray(array $data): RunPlan`, `toArray(): array{collector: string, sources: list<string>}`
+- `ScrapeResult` (final readonly, JsonSerializable)
+  - Properties: `entries: Collection<int, Article>`, `errors: Collection<int, CollectorError>`
+    - `entries`: Merged articles of all collectors, deduplicated by URL.
+    - `errors`: Collectors whose run failed.
+  - Methods: `static fromArray(array $data): ScrapeResult`, `toArray(): array{entries: list<array<string, mixed>>, errors: list<array{collector: string, message: string}>}`, `hasErrors(): bool`
+  - `isComplete(): bool` - True when every collector run succeeded.
+  - `toJson(int $flags = 0): string` - `toArray()` as JSON. Invalid UTF-8 bytes in scraped text become U+FFFD instead of failing.
+  - `saveTo(string $path, ?ExportFormat $format = null, bool $overwrite = false): void` - Writes the result to a local file. The write is atomic: the file is complete or untouched. An existing file is only replaced with `$overwrite`; it then keeps its permissions, and a symbolic link is replaced, not followed. The directory must exist.
+  - `onlyArticles(): ScrapeResult` - A new result without video and audio pages (`Article::isArticle()`), with the same errors.
+  - `since(DateTimeInterface|string $since, bool $keepUndated = false, ?DateTimeZone $assumedTimeZone = null): ScrapeResult` - A new result with the articles published at or after `$since`, with the same errors. This filters what was already fetched and billed; use `startDate` of `scrape()` to fetch less.
+  - `groupByCollection(): Collection<string, self>` - One result per collector key (`Article::$collection`), each with that collector's articles and errors. A collector with only errors has a group without articles; one with neither has no group (see `Results::emptyCollectors()`). Groups come in the order of the articles, those with only errors last.
+- `ScrapeResult::saveTo()` takes the format from the extension (`.json`, `.jsonl`, `.ndjson`, `.csv`), else it throws `InvalidInputException`; the directory must exist. The write is atomic; an existing file or symlink needs `$overwrite` (permissions are kept, a symlink is replaced). JSON holds entries and errors, JSON Lines and CSV the articles only. CSV: every field quoted, CRLF, no escape character, arrays as JSON, UTF-8 without BOM, NUL removed, formula-like cells prefixed with `'`.
+- `toJson()` replaces invalid UTF-8 and throws `JsonException` for data JSON cannot hold. `since()`, `onlyArticles()` and `groupByCollection()` filter on the client: they return new objects and never change the original (`since()` drops undated articles unless `$keepUndated`; a non ISO 8601 string throws `InvalidInputException`).
+- `toArray()` uses the Actor's snake_case dataset field names (plus `collection` on `Article`), and `fromArray(toArray())` restores the objects.
+- A failing collector run does not throw: it is a `CollectorError` in `ScrapeResult::$errors`, next to the articles of the other collectors. Always check `hasErrors()`.
+- The raw add-on properties of `Article` (`sentiment`, `tags`, `summary`, `fiveW1h`, `detectedLanguage`, `fixedText`) are null unless requested and successful; the typed `*Result()` accessors never throw. `Article::publishedAt()` returns a UTC time (or `$assumedTimeZone`) for dates without an offset.
+
+## Enums
+- `ArticleType`: Article ('article'), Video ('video'), Audio ('audio')
+- `Collector`: Es ('es'), Fr ('fr'), Id ('id'), JpEn ('jp-en'), Latam ('latam'), Mx ('mx'), Sea ('sea'), Uk ('uk'), Us ('us'), Arab ('arab'), TwEn ('tw-en'), Ng ('ng'), Scandinavian ('scandinavian'), Jp ('jp'), KrKo ('kr-ko'), Th ('th'), Vn ('vn'), Pl ('pl'), Tr ('tr'), It ('it'), De ('de'), Au ('au'), Br ('br'), Ca ('ca'), Ch ('ch'), IdEn ('id-en'), Il ('il'), IlEn ('il-en'), In ('in'), InEn ('in-en'), KrEn ('kr-en'), Nl ('nl'), Ph ('ph'), Tw ('tw'), InFinance ('in-finance'), UkFinance ('uk-finance'), UkTech ('uk-tech'), UsFinance ('us-finance'), UsTech ('us-tech'), Defense ('defense'), EnergyClimate ('energy-climate'), StartupsVc ('startups-vc'), SupplyChain ('supply-chain'), Biopharma ('biopharma'), Insurance ('insurance'), Marketing ('marketing'), SportsBusiness ('sports-business')
+  - `actorId(): string` - Public Apify Actor ID (`username/name`).
+  - `sources(): list<Source>` - Sources this collector offers.
+  - `actorName(): string` - Name of the collector in the source repository, e.g. `news-collector-us`.
+  - `isRegional(): bool` - Regional collectors (several countries) lose ties against country collectors when sources overlap.
+- `Enrichment\SentimentLabel`: Positive ('positive'), Neutral ('neutral'), Negative ('negative')
+- `ExportFormat`: Json ('json'), Jsonl ('jsonl'), Csv ('csv')
+- `PricingTier`: Free ('FREE'), Bronze ('BRONZE'), Silver ('SILVER'), Gold ('GOLD'), Platinum ('PLATINUM'), Diamond ('DIAMOND')
+- `RunStatus`: Ready ('READY'), Running ('RUNNING'), Succeeded ('SUCCEEDED'), Failed ('FAILED'), Aborting ('ABORTING'), Aborted ('ABORTED'), TimingOut ('TIMING-OUT'), TimedOut ('TIMED-OUT')
+  - Methods: `isFinished(): bool`
+  - `isFailure(): bool` - Finished without results: failed, aborted or timed out.
+- `Source`: 1067 cases, all listed in llm-sources.txt
+  - `label(): string` - Display name of the outlet.
+  - `static fromLabel(string $label): ?Source` - The source with this display name (`label()`), ignoring case and surplus spaces. Null when there is none, or when several sources have the name (e.g. `The Guardian`); an exact spelling wins over other case variants. Accents count: `Excelsior` does not find `Excélsior`.
+  - `static search(string $query): list<self>` - All sources whose display name or key contains the text, ignoring case: those named exactly like it first, the rest in the order of the cases. Empty for a blank query.
+  - `collectors(): list<Collector>` - Collectors that offer this source.
+  - `language(): SourceGroup` - The language of the outlet as a source group, e.g. `SourceGroup::Spanish`.
+- `SourceGroup`: All ('all'), English ('en'), Spanish ('es'), French ('fr'), Portuguese ('pt'), Indonesian ('id'), Arabic ('ar'), Danish ('da'), Norwegian ('no'), Swedish ('sv'), Japanese ('ja'), Korean ('ko'), Thai ('th'), Vietnamese ('vi'), Polish ('pl'), Turkish ('tr'), Italian ('it'), German ('de'), Dutch ('nl'), Hebrew ('he'), Hindi ('hi'), Chinese ('zh'), Tagalog ('tl'), Ilocano ('ilo'), Hiligaynon ('hil'), Bikol ('bcl')
+  - `label(): string` - Display name, e.g. `Spanish`.
+  - `sources(): list<Source>` - The sources in this group, in `Source` order.
+- `Enum::tryFrom()` returns null for unknown values.
+- `Source::fromLabel()` matches a whole display name, ignoring case and surplus white space, and returns null for no match or several (some labels belong to two sources; a single exact-case match wins). `Source::search()` matches a literal substring of label or value, exact label matches first; a blank query gives `[]`. Neither folds accents.
+- Every `Source` has exactly one language group. All `Source` cases with value, display name, language and collectors are listed in [llm-sources.txt](https://github.com/bitesizedinsights/global-news-scraper-php/blob/master/llm-sources.txt).
+
+## Config, timeouts and retries
+- `Config(string $baseUrl = 'https://api.apify.com/v2', int $timeout = 900, int $requestTimeout = 90, int $maxConcurrency = 2, int $maxRetries = 3, float $retryBaseDelay = 1.0, float $retryMaxDelay = 30.0, ?int $runTimeout = null)`
+
+| Property | Type | Default | Meaning |
+|---|---|---|---|
+| `baseUrl` | `string` | `'https://api.apify.com/v2'` |  |
+| `timeout` | `int` | `900` | Maximum seconds to wait for each collector run, run start and retries included. |
+| `requestTimeout` | `int` | `90` | Timeout in seconds of a single HTTP request. |
+| `maxConcurrency` | `int` | `2` | Collector runs executed at the same time (1 or more). The default of 2 keeps the load on the shared news backend moderate: every run already fetches several articles in parallel. |
+| `maxRetries` | `int` | `3` | How often a failed request is repeated (0 turns retrying off). Rate limits (429), server errors (5xx) and connection failures are retried; see the README for the rules. |
+| `retryBaseDelay` | `float` | `1.0` | Seconds before the first retry; doubles with each further retry, with jitter. |
+| `retryMaxDelay` | `float` | `30.0` | Longest wait before a retry. A `Retry-After` above this is not waited out. |
+| `runTimeout` | `?int` | `null` | Apify's own time limit of each collector run in seconds, sent as the `timeout` query parameter of the run start (never on polling, abort or dataset requests). Null = use `$timeout`, so the platform stops a run when the client has given up. 0 = send nothing and keep the Actor's own default. Negative values throw. `scrape()` can override it per call. |
+- `timeout` covers the run start, wait and retries of each collector run; `requestTimeout` limits one HTTP request. `scrape()` runs up to `maxConcurrency` collectors at a time.
+- Run time limit (`timeout` query of the run start only): `$runTimeout` argument, else `Config::$runTimeout`, else `Config::$timeout`; 0 sends nothing (the Actor's own default).
+- Retried up to `maxRetries` times (0 turns retrying off): 429, 5xx and connection failures. Wait = `min(retryMaxDelay, retryBaseDelay * 2^attempt)` with 50 to 100 percent jitter, never shorter than `Retry-After` (seconds or HTTP date; honoured on 429 and 503). A `Retry-After` above `retryMaxDelay` is not waited out: the error is thrown at once. 402, 408 and other 4xx are never retried.
+- A POST (run start, `abort()`) is repeated only after a 429 or a connection failure that shows the request was never sent (cURL errors 5, 6, 7, 35, Guzzle 8 `ConnectTimeoutException`, or a non-timeout connection failure without a cURL code; on Guzzle 7 never after cURL error 28), because the run may already exist and would be billed twice.
+- A retry whose wait would pass the deadline is skipped and each request timeout is cut to the time left plus 5 s; reading the results of a successful run keeps at least 30 s. When the time runs out `scrape()` aborts every pending run best effort (10 s at most, no retries); `wait()` never aborts.
+
+## Errors
+- `GlobalNewsScraper\Exception\ApiException` (extends `Exception`) - properties: `runId: string|null`, `statusMessage: string|null`, `responseBody: string|null`
+  - `MissingApiKeyException`
+  - `RateLimitException` - properties: `retryAfter: int`
+  - `SpendingLimitException` - properties: `errorType: string|null`. Apify answered HTTP 402: the account's monthly usage or spending limit is reached. Never retried.
+- `GlobalNewsScraper\Exception\ExportException` (extends `RuntimeException`) - A result file could not be written.
+- `GlobalNewsScraper\Exception\InvalidInputException` (extends `InvalidArgumentException`) - Thrown before any request is sent when the sources, an option or a run ID are invalid.
+- `InvalidInputException` (an `InvalidArgumentException`): empty or non-source `$sources`, an invalid option or a malformed run ID; thrown before any request, fix the input.
+- Failing collector runs are returned in `ScrapeResult::$errors`, not thrown. A run that did not finish in time reads `Actor run did not finish within N seconds and was aborted` (without "and was aborted" if the abort failed).
+- `ApiException`: for a failed run `Actor run ended with status X: <reason>` (control characters stripped, reason capped at 500 characters, raw reason in `$statusMessage`); `$runId` when known. Messages never contain the request URL, query string, headers or raw response body. The raw body (control characters stripped, 2000 characters at most) is `$responseBody`; `getPrevious()` is the Guzzle exception, whose message contains the URL.
+- `ExportException` (a `RuntimeException`): `ScrapeResult::saveTo()` found an existing file without `$overwrite` or could not write.
+- `MissingApiKeyException`: no token configured.
+- `RateLimitException`: HTTP 429; `$e->retryAfter` is the header in seconds, else the backoff delay (1 s as a last resort).
+- `SpendingLimitException`: HTTP 402, never retried, code 402, `$errorType` is Apify's error type or null. In `scrape()` no further collector run starts after the first 402 (skipped ones become a `CollectorError` `Not started: ...`); it is thrown only when no article was collected at all. Catch it before `ApiException`.
+
+```php
+use GlobalNewsScraper\Exception\ApiException;
+use GlobalNewsScraper\Exception\InvalidInputException;
+
+try {
+    $result = $client->scrape($sources, limit: 20);
+} catch (InvalidInputException $e) {
+    throw $e; // fix the arguments
+} catch (ApiException $e) {
+    error_log($e->getMessage());
+}
+```
+
+## Rules for agents
+- Do pass the token with `setApifyKey()` or the environment; never put it in `Config` or a constructor argument.
+- Do check `ScrapeResult::hasErrors()`: partial results are normal.
+- Do call `plan()` and set `$limit` before scraping a large `SourceGroup`.
+- Do use named arguments for the optional parameters.
+- Do pick `Source` cases from llm-sources.txt; don't invent them.
+- Do inject a Guzzle `MockHandler` client and a no-op `$sleeper` in tests.
+- Don't wrap `scrape()` in your own retry loop: the client already retries what is safe, and every new call bills new runs.
+- Don't repeat a start after an error without checking whether the run was already created; retry only what `Results::unprocessed()` returns.
+
+## Limits
+- `limit` is 0 to 10000 articles per collector run (0 = unlimited, default 100); `searchQuery` 1 to 100 characters; `startDate` not in the future, `endDate` not older than 5 years and not before `startDate`.
+- Free Apify plan: 5 runs in total, each returning at most 10 articles; Console test runs have the same cap.
+
+## Optional
+- [README](https://github.com/bitesizedinsights/global-news-scraper-php/blob/master/README.md): usage and examples
+- [Examples](https://github.com/bitesizedinsights/global-news-scraper-php/tree/master/examples): runnable scripts
+- [Actors](https://apify.com/bite-sized-insights): the underlying Apify collector Actors
+- [All sources](https://github.com/bitesizedinsights/global-news-scraper-php/blob/master/llm-sources.txt): every `Source` case
+- [Packagist](https://packagist.org/packages/bitesizedinsights/global-news-scraper)
+- [Changelog](https://github.com/bitesizedinsights/global-news-scraper-php/blob/master/CHANGELOG.md)
