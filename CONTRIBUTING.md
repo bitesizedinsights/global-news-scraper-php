@@ -29,3 +29,7 @@ APIFY_LIVE_TEST=1 APIFY_API_TOKEN=... composer test -- tests/LiveTest.php
 ## Continuous integration
 
 The GitHub Actions workflow runs the tests on PHP 8.3 and 8.4, Pint and PHPStan on every push and pull request. The live test runs only when the workflow is started manually with `live` enabled, and needs the `APIFY_API_TOKEN` repository secret.
+
+## llm.txt
+
+The blocks between the `llm:generated` markers in `llm.txt` come from the code: after changing a public signature, docblock, `Config` default, enum case or exception, run `composer llm` and commit the result. `composer check` fails when they are stale. Edit text outside the markers by hand.

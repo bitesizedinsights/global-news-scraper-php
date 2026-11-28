@@ -22,6 +22,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
+- `llm.txt` has a fixed outline; its API, DTO, enum, `Config` and exception reference is generated from the code (`composer llm`) and `composer check` fails when it is out of date.
 - `Article::fromArray()` no longer throws when an add-on field is not an object or array; the field is read as null.
 - Exception messages no longer embed Guzzle's message, so they contain no request URL, query string or raw response body. They are built from the HTTP status and the Apify error `type` and `message` (`Apify API request failed (HTTP 502): type: message`, generic without a parsable body), transport failures read `Apify API request failed: connection error|timed out (ClassName)`, 429 reads `Apify API rate limit reached (retry after N seconds)` (before: `Rate limit exceeded`). `CollectorError` messages change accordingly (before: `API request failed with status 500: ...`).
 - A failed, aborted or timed-out run now reads `Actor run ended with status X: <statusMessage>` when the Actor reported a non-empty `statusMessage` (control characters stripped, capped at 500 characters); without one the message is unchanged.

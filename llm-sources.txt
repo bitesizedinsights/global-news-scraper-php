@@ -1,0 +1,1075 @@
+# Global News Scraper PHP: sources
+
+> Every `GlobalNewsScraper\Source` case of the package, generated from the code. See [llm.txt](https://github.com/bitesizedinsights/global-news-scraper-php/blob/master/llm.txt) for the API.
+
+One line per source: `CaseName` ('input key'); `label` is the display name, `language` the `SourceGroup` value of its language, `collectors` the `Collector` values that offer it.
+
+<!-- llm:generated sources -->
+- `Eldiario` ('eldiario'); label: elDiario.es; language: es; collectors: es
+- `ElEspanol` ('el_espanol'); label: El Español; language: es; collectors: es
+- `Okdiario` ('okdiario'); label: OKDiario; language: es; collectors: es
+- `ElDebate` ('el_debate'); label: El Debate; language: es; collectors: es
+- `LaVozDeGalicia` ('la_voz_de_galicia'); label: La Voz de Galicia; language: es; collectors: es
+- `Naiz` ('naiz'); label: Naiz; language: es; collectors: es
+- `LaCroix` ('la_croix'); label: La Croix; language: fr; collectors: fr
+- `Capital` ('capital'); label: Capital; language: fr; collectors: fr
+- `Europe1` ('europe1'); label: Europe 1; language: fr; collectors: fr
+- `SudOuest` ('sud_ouest'); label: Sud Ouest; language: fr; collectors: fr
+- `CharenteLibre` ('charente_libre'); label: Charente Libre; language: fr; collectors: fr
+- `CorseMatin` ('corse_matin'); label: Corse-Matin; language: fr; collectors: fr
+- `LaProvence` ('la_provence'); label: La Provence; language: fr; collectors: fr
+- `CnnIndonesia` ('cnn_indonesia'); label: CNN Indonesia; language: id; collectors: id
+- `CnbcIndonesia` ('cnbc_indonesia'); label: CNBC Indonesia; language: id; collectors: id
+- `Inews` ('inews'); label: iNews; language: id; collectors: id
+- `Detik` ('detik'); label: detik.com; language: id; collectors: id
+- `Liputan6` ('liputan6'); label: Liputan6; language: id; collectors: id
+- `Republika` ('republika'); label: Republika; language: id; collectors: id
+- `Okezone` ('okezone'); label: Okezone; language: id; collectors: id
+- `Jpnn` ('jpnn'); label: JPNN; language: id; collectors: id
+- `Kumparan` ('kumparan'); label: Kumparan; language: id; collectors: id
+- `MediaIndonesia` ('media_indonesia'); label: Media Indonesia; language: id; collectors: id
+- `BeritaJatim` ('berita_jatim'); label: Berita Jatim; language: id; collectors: id
+- `SumutPos` ('sumut_pos'); label: Sumut Pos; language: id; collectors: id
+- `MakassarTerkini` ('makassar_terkini'); label: Makassar Terkini; language: id; collectors: id
+- `PanjebarSemangat` ('panjebar_semangat'); label: Panjebar Semangat; language: id; collectors: id
+- `Sundanews` ('sundanews'); label: Sunda News; language: id; collectors: id
+- `NikkeiAsia` ('nikkei_asia'); label: Nikkei Asia; language: en; collectors: jp-en
+- `JapanTimes` ('japan_times'); label: The Japan Times; language: en; collectors: jp-en
+- `NipponCom` ('nippon_com'); label: Nippon.com; language: en; collectors: jp-en
+- `ElUniversalMx` ('el_universal_mx'); label: El Universal; language: es; collectors: latam
+- `LaJornada` ('la_jornada'); label: La Jornada; language: es; collectors: latam, mx
+- `Excelsior` ('excelsior'); label: Excélsior; language: es; collectors: latam, mx
+- `ElFinanciero` ('el_financiero'); label: El Financiero; language: es; collectors: latam, mx
+- `Clarin` ('clarin'); label: Clarín; language: es; collectors: latam
+- `LaNacionAr` ('la_nacion_ar'); label: La Nación (Argentina); language: es; collectors: latam
+- `Infobae` ('infobae'); label: Infobae; language: es; collectors: latam
+- `Pagina12` ('pagina_12'); label: Página/12; language: es; collectors: latam
+- `ElCronista` ('el_cronista'); label: El Cronista; language: es; collectors: latam
+- `ElTiempo` ('el_tiempo'); label: El Tiempo; language: es; collectors: latam
+- `ElEspectador` ('el_espectador'); label: El Espectador; language: es; collectors: latam
+- `Semana` ('semana'); label: Semana; language: es; collectors: latam
+- `LaTercera` ('la_tercera'); label: La Tercera; language: es; collectors: latam
+- `ElComercioPe` ('el_comercio_pe'); label: El Comercio (Peru); language: es; collectors: latam
+- `Rpp` ('rpp'); label: RPP Noticias; language: es; collectors: latam
+- `Gestion` ('gestion'); label: Gestión; language: es; collectors: latam
+- `ElNacional` ('el_nacional'); label: El Nacional; language: es; collectors: latam
+- `ElUniverso` ('el_universo'); label: El Universo; language: es; collectors: latam
+- `ElComercioEc` ('el_comercio_ec'); label: El Comercio (Ecuador); language: es; collectors: latam
+- `LaNacionCr` ('la_nacion_cr'); label: La Nación (Costa Rica); language: es; collectors: latam
+- `TvnPanama` ('tvn_panama'); label: TVN Panamá; language: es; collectors: latam
+- `PrensaLibre` ('prensa_libre'); label: Prensa Libre; language: es; collectors: latam
+- `ElDiarioDeHoy` ('el_diario_de_hoy'); label: El Diario de Hoy; language: es; collectors: latam
+- `ElNuevoDia` ('el_nuevo_dia'); label: El Nuevo Día; language: es; collectors: latam
+- `ElNacionalDo` ('el_nacional_do'); label: El Nacional (RD); language: es; collectors: latam
+- `Granma` ('granma'); label: Granma; language: es; collectors: latam
+- `AbcColor` ('abc_color'); label: ABC Color; language: es; collectors: latam
+- `LosTiempos` ('los_tiempos'); label: Los Tiempos; language: es; collectors: latam
+- `ElDeber` ('el_deber'); label: El Deber; language: es; collectors: latam
+- `FolhaDeSaoPaulo` ('folha_de_sao_paulo'); label: Folha de S.Paulo; language: pt; collectors: latam
+- `OGlobo` ('o_globo'); label: O Globo; language: pt; collectors: latam, br
+- `Estadao` ('estadao'); label: O Estado de S.Paulo; language: pt; collectors: latam
+- `G1` ('g1'); label: G1; language: pt; collectors: latam, br
+- `ElUniversal` ('el_universal'); label: El Universal; language: es; collectors: mx
+- `SdpNoticias` ('sdp_noticias'); label: SDP Noticias; language: es; collectors: mx
+- `LaCronica` ('la_cronica'); label: La Crónica de Hoy; language: es; collectors: mx
+- `InfobaeMexico` ('infobae_mexico'); label: Infobae México; language: es; collectors: mx
+- `ElPaisMexico` ('el_pais_mexico'); label: El País México; language: es; collectors: mx
+- `LopezDoriga` ('lopez_doriga'); label: López-Dóriga Digital; language: es; collectors: mx
+- `AristeguiNoticias` ('aristegui_noticias'); label: Aristegui Noticias; language: es; collectors: mx
+- `Contralinea` ('contralinea'); label: Contralínea; language: es; collectors: mx
+- `ElCeo` ('el_ceo'); label: El CEO; language: es; collectors: mx
+- `Publimetro` ('publimetro'); label: Publimetro México; language: es; collectors: mx
+- `Sopitas` ('sopitas'); label: Sopitas; language: es; collectors: mx
+- `PieDePagina` ('pie_de_pagina'); label: Pie de Página; language: es; collectors: mx
+- `Nexos` ('nexos'); label: Nexos; language: es; collectors: mx
+- `LetrasLibres` ('letras_libres'); label: Letras Libres; language: es; collectors: mx
+- `MexicoNewsDaily` ('mexico_news_daily'); label: Mexico News Daily; language: en; collectors: mx
+- `ZetaTijuana` ('zeta_tijuana'); label: Semanario Zeta; language: es; collectors: mx
+- `JornadaBc` ('jornada_bc'); label: La Jornada BC; language: es; collectors: mx
+- `DiarioDeYucatan` ('diario_de_yucatan'); label: Diario de Yucatán; language: es; collectors: mx
+- `JornadaDeOriente` ('jornada_de_oriente'); label: La Jornada de Oriente; language: es; collectors: mx
+- `PeriodicoAm` ('periodico_am'); label: Periódico AM; language: es; collectors: mx
+- `LaVozDeMichoacan` ('la_voz_de_michoacan'); label: La Voz de Michoacán; language: es; collectors: mx
+- `PhnomPenhPost` ('phnom_penh_post'); label: The Phnom Penh Post; language: en; collectors: sea
+- `JakartaPost` ('jakarta_post'); label: The Jakarta Post; language: en; collectors: sea, id-en
+- `Dailysocial` ('dailysocial'); label: DailySocial; language: en; collectors: sea, id-en
+- `SarawakTribune` ('sarawak_tribune'); label: Sarawak Tribune; language: en; collectors: sea
+- `FreeMalaysiaToday` ('free_malaysia_today'); label: Free Malaysia Today; language: en; collectors: sea
+- `Bernama` ('bernama'); label: Bernama; language: en; collectors: sea
+- `MyanmarNow` ('myanmar_now'); label: Myanmar Now; language: en; collectors: sea
+- `DvbEnglish` ('dvb_english'); label: DVB (Democratic Voice of Burma); language: en; collectors: sea
+- `Inquirer` ('inquirer'); label: Inquirer.net; language: en; collectors: sea, ph
+- `ManilaTimes` ('manila_times'); label: The Manila Times; language: en; collectors: sea, ph
+- `DailyTribune` ('daily_tribune'); label: Daily Tribune; language: en; collectors: sea, ph
+- `GmaNews` ('gma_news'); label: GMA News; language: en; collectors: sea, ph
+- `Rappler` ('rappler'); label: Rappler; language: en; collectors: sea, ph
+- `Businessworld` ('businessworld'); label: BusinessWorld; language: en; collectors: sea, ph
+- `Mindanews` ('mindanews'); label: MindaNews; language: en; collectors: sea, ph
+- `MindanaoTimes` ('mindanao_times'); label: Mindanao Times; language: en; collectors: sea, ph
+- `UnboxPh` ('unbox_ph'); label: Unbox.ph; language: en; collectors: sea, ph
+- `TiebreakerTimes` ('tiebreaker_times'); label: Tiebreaker Times; language: en; collectors: sea, ph
+- `StraitsTimes` ('straits_times'); label: The Straits Times; language: en; collectors: sea
+- `ChannelNewsAsia` ('channel_news_asia'); label: CNA (Channel News Asia); language: en; collectors: sea
+- `BusinessTimes` ('business_times'); label: The Business Times; language: en; collectors: sea
+- `KhaosodEnglish` ('khaosod_english'); label: Khaosod English; language: en; collectors: sea, th
+- `ThaiEnquirer` ('thai_enquirer'); label: Thai Enquirer; language: en; collectors: sea, th
+- `PrachataiEnglish` ('prachatai_english'); label: Prachatai English; language: en; collectors: sea, th
+- `Thaiger` ('thaiger'); label: Thaiger; language: en; collectors: sea, th
+- `ChiangRaiTimes` ('chiang_rai_times'); label: Chiang Rai Times; language: en; collectors: sea, th
+- `PattayaNews` ('pattaya_news'); label: The Pattaya News; language: en; collectors: sea, th
+- `ThailandBusinessNews` ('thailand_business_news'); label: Thailand Business News; language: en; collectors: sea, th
+- `TatoliEn` ('tatoli_en'); label: Tatoli (English); language: en; collectors: sea
+- `VnexpressEn` ('vnexpress_en'); label: VnExpress International; language: en; collectors: sea, vn
+- `BbcNews` ('bbc_news'); label: BBC News; language: en; collectors: uk
+- `TheGuardian` ('the_guardian'); label: The Guardian; language: en; collectors: uk
+- `TheIndependent` ('the_independent'); label: The Independent; language: en; collectors: uk
+- `FinancialTimes` ('financial_times'); label: Financial Times; language: en; collectors: uk
+- `INews` ('i_news'); label: i News; language: en; collectors: uk
+- `GbNews` ('gb_news'); label: GB News; language: en; collectors: uk
+- `DailyMail` ('daily_mail'); label: Daily Mail; language: en; collectors: uk
+- `DailyMirror` ('daily_mirror'); label: Daily Mirror; language: en; collectors: uk
+- `DailyExpress` ('daily_express'); label: Daily Express; language: en; collectors: uk
+- `DailyStar` ('daily_star'); label: Daily Star; language: en; collectors: uk
+- `Metro` ('metro'); label: Metro; language: en; collectors: uk
+- `EveningStandard` ('evening_standard'); label: Evening Standard; language: en; collectors: uk
+- `ManchesterEveningNews` ('manchester_evening_news'); label: Manchester Evening News; language: en; collectors: uk
+- `YorkshirePost` ('yorkshire_post'); label: Yorkshire Post; language: en; collectors: uk
+- `DailyRecord` ('daily_record'); label: Daily Record; language: en; collectors: uk
+- `TheScotsman` ('the_scotsman'); label: The Scotsman; language: en; collectors: uk
+- `MyLondon` ('my_london'); label: MyLondon; language: en; collectors: uk
+- `BirminghamMail` ('birmingham_mail'); label: Birmingham Mail; language: en; collectors: uk
+- `ManchesterWorld` ('manchester_world'); label: Manchester World; language: en; collectors: uk
+- `LeedsLive` ('leeds_live'); label: Leeds Live; language: en; collectors: uk
+- `GlasgowLive` ('glasgow_live'); label: Glasgow Live; language: en; collectors: uk
+- `LiverpoolEcho` ('liverpool_echo'); label: Liverpool Echo; language: en; collectors: uk
+- `ChronicleLive` ('chronicle_live'); label: ChronicleLive; language: en; collectors: uk
+- `SheffieldStar` ('sheffield_star'); label: The Star; language: en; collectors: uk
+- `BristolPost` ('bristol_post'); label: Bristol Post; language: en; collectors: uk
+- `EdinburghLive` ('edinburgh_live'); label: Edinburgh Live; language: en; collectors: uk
+- `WalesOnline` ('wales_online'); label: WalesOnline; language: en; collectors: uk
+- `BelfastLive` ('belfast_live'); label: Belfast Live; language: en; collectors: uk
+- `LeicesterMercury` ('leicester_mercury'); label: Leicester Mercury; language: en; collectors: uk
+- `CoventryTelegraph` ('coventry_telegraph'); label: Coventry Telegraph; language: en; collectors: uk
+- `NewYorkTimes` ('new_york_times'); label: The New York Times; language: en; collectors: us
+- `WashingtonPost` ('washington_post'); label: The Washington Post; language: en; collectors: us
+- `ApNews` ('ap_news'); label: AP News; language: en; collectors: us
+- `Npr` ('npr'); label: NPR; language: en; collectors: us
+- `Axios` ('axios'); label: Axios; language: en; collectors: us
+- `TheHill` ('the_hill'); label: The Hill; language: en; collectors: us
+- `Cnn` ('cnn'); label: CNN; language: en; collectors: us
+- `FoxNews` ('fox_news'); label: Fox News; language: en; collectors: us
+- `NbcNews` ('nbc_news'); label: NBC News; language: en; collectors: us
+- `AbcNews` ('abc_news'); label: ABC News; language: en; collectors: us, au
+- `CbsNews` ('cbs_news'); label: CBS News; language: en; collectors: us
+- `Msnbc` ('msnbc'); label: MSNBC; language: en; collectors: us
+- `NewYorkPost` ('new_york_post'); label: New York Post; language: en; collectors: us
+- `BostonGlobe` ('boston_globe'); label: Boston Globe; language: en; collectors: us
+- `PhiladelphiaInquirer` ('philadelphia_inquirer'); label: Philadelphia Inquirer; language: en; collectors: us
+- `PittsburghPostGazette` ('pittsburgh_post_gazette'); label: Pittsburgh Post-Gazette; language: en; collectors: us
+- `NjCom` ('nj_com'); label: NJ.com / Star-Ledger; language: en; collectors: us
+- `SyracuseCom` ('syracuse_com'); label: Syracuse.com / Post-Standard; language: en; collectors: us
+- `TampaBayTimes` ('tampa_bay_times'); label: Tampa Bay Times; language: en; collectors: us
+- `ChicagoSunTimes` ('chicago_sun_times'); label: Chicago Sun-Times; language: en; collectors: us
+- `StLouisPostDispatch` ('st_louis_post_dispatch'); label: St. Louis Post-Dispatch; language: en; collectors: us
+- `LosAngelesTimes` ('los_angeles_times'); label: Los Angeles Times; language: en; collectors: us
+- `SanDiegoUnionTribune` ('san_diego_union_tribune'); label: San Diego Union-Tribune; language: en; collectors: us
+- `MercuryNews` ('mercury_news'); label: The Mercury News; language: en; collectors: us
+- `Oregonlive` ('oregonlive'); label: The Oregonian; language: en; collectors: us
+- `LasVegasReviewJournal` ('las_vegas_review_journal'); label: Las Vegas Review-Journal; language: en; collectors: us
+- `DeseretNews` ('deseret_news'); label: Deseret News; language: en; collectors: us
+- `EastBayTimes` ('east_bay_times'); label: East Bay Times; language: en; collectors: us
+- `HonoluluStarAdvertiser` ('honolulu_star_advertiser'); label: Honolulu Star-Advertiser; language: en; collectors: us
+- `AlQudsAlArabi` ('al_quds_al_arabi'); label: Al-Quds Al-Arabi (القدس العربي); language: ar; collectors: arab
+- `TheNewArab` ('the_new_arab'); label: The New Arab (العربي الجديد); language: ar; collectors: arab
+- `CnnArabic` ('cnn_arabic'); label: CNN Arabic (سي إن إن عربي); language: ar; collectors: arab
+- `ShoroukNews` ('shorouk_news'); label: Shorouk News (الشروق); language: ar; collectors: arab
+- `SkyNewsArabia` ('sky_news_arabia'); label: Sky News Arabia (سكاي نيوز عربية); language: ar; collectors: arab
+- `TwentyFourAe` ('twenty_four_ae'); label: 24.ae (٢٤); language: ar; collectors: arab
+- `EmaratAlYoum` ('emarat_al_youm'); label: Emarat Al Youm (الإمارات اليوم); language: ar; collectors: arab
+- `AlMadina` ('al_madina'); label: Al Madina (المدينة); language: ar; collectors: arab
+- `Sabq` ('sabq'); label: Sabq (سبق); language: ar; collectors: arab
+- `Okaz` ('okaz'); label: Okaz (عكاظ); language: ar; collectors: arab
+- `AlJazeera` ('al_jazeera'); label: Al Jazeera (الجزيرة); language: ar; collectors: arab
+- `AlWatanQatar` ('al_watan_qatar'); label: Al Watan Qatar (الوطن); language: ar; collectors: arab
+- `AlMada` ('al_mada'); label: Al Mada (المدى); language: ar; collectors: arab
+- `AlAnba` ('al_anba'); label: Al Anba (الأنباء); language: ar; collectors: arab
+- `AlWatanOman` ('al_watan_oman'); label: Al Watan Oman (الوطن); language: ar; collectors: arab
+- `TaipeiTimes` ('taipei_times'); label: Taipei Times; language: en; collectors: tw-en
+- `FocusTaiwan` ('focus_taiwan'); label: Focus Taiwan (CNA English); language: en; collectors: tw-en
+- `Digitimes` ('digitimes'); label: DIGITIMES Asia; language: en; collectors: tw-en
+- `Vanguard` ('vanguard'); label: Vanguard; language: en; collectors: ng
+- `Thisday` ('thisday'); label: ThisDay; language: en; collectors: ng
+- `Leadership` ('leadership'); label: Leadership; language: en; collectors: ng
+- `Punch` ('punch'); label: Punch; language: en; collectors: ng
+- `DailyTrust` ('daily_trust'); label: Daily Trust; language: en; collectors: ng
+- `PremiumTimes` ('premium_times'); label: Premium Times; language: en; collectors: ng
+- `PeoplesGazette` ('peoples_gazette'); label: Peoples Gazette; language: en; collectors: ng
+- `TheWhistler` ('the_whistler'); label: The Whistler; language: en; collectors: ng
+- `SaharaReporters` ('sahara_reporters'); label: Sahara Reporters; language: en; collectors: ng
+- `RipplesNigeria` ('ripples_nigeria'); label: Ripples Nigeria; language: en; collectors: ng
+- `ChannelsTv` ('channels_tv'); label: Channels TV; language: en; collectors: ng
+- `AriseNews` ('arise_news'); label: Arise News; language: en; collectors: ng
+- `Nan` ('nan'); label: NAN; language: en; collectors: ng
+- `Businessday` ('businessday'); label: BusinessDay; language: en; collectors: ng
+- `Nairametrics` ('nairametrics'); label: Nairametrics; language: en; collectors: ng
+- `Techcabal` ('techcabal'); label: TechCabal; language: en; collectors: ng, startups-vc
+- `Techpoint` ('techpoint'); label: Techpoint Africa; language: en; collectors: ng
+- `KanoFocus` ('kano_focus'); label: Kano Focus; language: en; collectors: ng
+- `AllafricaNg` ('allafrica_ng'); label: AllAfrica Nigeria; language: en; collectors: ng
+- `Africanews` ('africanews'); label: Africanews; language: en; collectors: ng
+- `Berlingske` ('berlingske'); label: Berlingske; language: da; collectors: scandinavian
+- `Politiken` ('politiken'); label: Politiken; language: da; collectors: scandinavian
+- `JyllandsPosten` ('jyllands_posten'); label: Jyllands-Posten; language: da; collectors: scandinavian
+- `EkstraBladet` ('ekstra_bladet'); label: Ekstra Bladet; language: da; collectors: scandinavian
+- `BtDk` ('bt_dk'); label: B.T.; language: da; collectors: scandinavian
+- `Dr` ('dr'); label: DR Nyheder; language: da; collectors: scandinavian
+- `Borsen` ('borsen'); label: Børsen; language: da; collectors: scandinavian
+- `Vg` ('vg'); label: VG; language: no; collectors: scandinavian
+- `Dagbladet` ('dagbladet'); label: Dagbladet; language: no; collectors: scandinavian
+- `Aftenposten` ('aftenposten'); label: Aftenposten; language: no; collectors: scandinavian
+- `Nrk` ('nrk'); label: NRK; language: no; collectors: scandinavian
+- `Nettavisen` ('nettavisen'); label: Nettavisen; language: no; collectors: scandinavian
+- `DagensNaeringsliv` ('dagens_naeringsliv'); label: Dagens Næringsliv; language: no; collectors: scandinavian
+- `BergensTidende` ('bergens_tidende'); label: Bergens Tidende; language: no; collectors: scandinavian
+- `Adresseavisen` ('adresseavisen'); label: Adresseavisen; language: no; collectors: scandinavian
+- `Aftonbladet` ('aftonbladet'); label: Aftonbladet; language: sv; collectors: scandinavian
+- `Expressen` ('expressen'); label: Expressen; language: sv; collectors: scandinavian
+- `DagensNyheter` ('dagens_nyheter'); label: Dagens Nyheter; language: sv; collectors: scandinavian
+- `SvenskaDagbladet` ('svenska_dagbladet'); label: Svenska Dagbladet; language: sv; collectors: scandinavian
+- `Svt` ('svt'); label: SVT Nyheter; language: sv; collectors: scandinavian
+- `GoteborgsPosten` ('goteborgs_posten'); label: Göteborgs-Posten; language: sv; collectors: scandinavian
+- `Sydsvenskan` ('sydsvenskan'); label: Sydsvenskan; language: sv; collectors: scandinavian
+- `DagensIndustri` ('dagens_industri'); label: Dagens Industri; language: sv; collectors: scandinavian
+- `AsahiShimbun` ('asahi_shimbun'); label: 朝日新聞 / Asahi Shimbun; language: ja; collectors: jp
+- `KyodoNews` ('kyodo_news'); label: 共同通信 / Kyodo News; language: ja; collectors: jp
+- `YomiuriShimbun` ('yomiuri_shimbun'); label: 読売新聞 / Yomiuri Shimbun; language: ja; collectors: jp
+- `NhkNews` ('nhk_news'); label: NHKニュース / NHK News; language: ja; collectors: jp
+- `JijiPress` ('jiji_press'); label: 時事通信 / Jiji Press; language: ja; collectors: jp
+- `HokkaidoShimbun` ('hokkaido_shimbun'); label: 北海道新聞 / Hokkaido Shimbun; language: ja; collectors: jp
+- `Toonippo` ('toonippo'); label: 東奥日報 / Toonippo; language: ja; collectors: jp
+- `AkitaSakigake` ('akita_sakigake'); label: 秋田魁新報 / Akita Sakigake; language: ja; collectors: jp
+- `FukuiShimbun` ('fukui_shimbun'); label: 福井新聞 / Fukui Shimbun; language: ja; collectors: jp
+- `Mgpress` ('mgpress'); label: MGプレス / MGPress; language: ja; collectors: jp
+- `WakayamaShimpo` ('wakayama_shimpo'); label: わかやま新報 / Wakayama Shimpo; language: ja; collectors: jp
+- `SanyoShimbun` ('sanyo_shimbun'); label: 山陽新聞 / Sanyo Shimbun; language: ja; collectors: jp
+- `TokushimaShimbun` ('tokushima_shimbun'); label: 徳島新聞 / Tokushima Shimbun; language: ja; collectors: jp
+- `NishinipponShimbun` ('nishinippon_shimbun'); label: 西日本新聞 / Nishinippon Shimbun; language: ja; collectors: jp
+- `SagaShimbun` ('saga_shimbun'); label: 佐賀新聞 / Saga Shimbun; language: ja; collectors: jp
+- `MiyazakiNichinichi` ('miyazaki_nichinichi'); label: 宮崎日日新聞 / Miyazaki Nichinichi; language: ja; collectors: jp
+- `OkinawaTimes` ('okinawa_times'); label: 沖縄タイムス / Okinawa Times; language: ja; collectors: jp
+- `DongAIlbo` ('dong_a_ilbo'); label: Dong-A Ilbo; language: ko; collectors: kr-ko
+- `JoongangIlbo` ('joongang_ilbo'); label: JoongAng Ilbo; language: ko; collectors: kr-ko
+- `Hankyoreh` ('hankyoreh'); label: Hankyoreh; language: ko; collectors: kr-ko
+- `Kyunghyang` ('kyunghyang'); label: Kyunghyang Shinmun; language: ko; collectors: kr-ko
+- `SeoulShinmun` ('seoul_shinmun'); label: Seoul Shinmun; language: ko; collectors: kr-ko
+- `MaeilBusiness` ('maeil_business'); label: Maeil Business; language: ko; collectors: kr-ko
+- `FinancialNews` ('financial_news'); label: Financial News; language: ko; collectors: kr-ko
+- `Edaily` ('edaily'); label: eDaily; language: ko; collectors: kr-ko
+- `MoneyToday` ('money_today'); label: Money Today; language: ko; collectors: kr-ko
+- `YonhapKr` ('yonhap_kr'); label: Yonhap News (Korean); language: ko; collectors: kr-ko
+- `Newsis` ('newsis'); label: Newsis; language: ko; collectors: kr-ko
+- `SbsNews` ('sbs_news'); label: SBS News; language: ko; collectors: kr-ko, au
+- `Etnews` ('etnews'); label: Electronic Times; language: ko; collectors: kr-ko
+- `SportsDonga` ('sports_donga'); label: Sports Donga; language: ko; collectors: kr-ko
+- `KoreaPolicyBriefing` ('korea_policy_briefing'); label: Korea Policy Briefing; language: ko; collectors: kr-ko
+- `MaeilShinmun` ('maeil_shinmun'); label: Maeil Shinmun; language: ko; collectors: kr-ko
+- `IncheonIlbo` ('incheon_ilbo'); label: Incheon Ilbo; language: ko; collectors: kr-ko
+- `GwangjuDream` ('gwangju_dream'); label: Gwangju Dream; language: ko; collectors: kr-ko
+- `JejuIlbo` ('jeju_ilbo'); label: Jeju Ilbo; language: ko; collectors: kr-ko
+- `Matichon` ('matichon'); label: Matichon; language: th; collectors: th
+- `Khaosod` ('khaosod'); label: Khaosod; language: th; collectors: th
+- `ThaiPost` ('thai_post'); label: Thai Post; language: th; collectors: th
+- `Prachachat` ('prachachat'); label: Prachachat; language: th; collectors: th
+- `BrandInside` ('brand_inside'); label: Brand Inside; language: th; collectors: th
+- `TheStandard` ('the_standard'); label: THE STANDARD; language: th; collectors: th
+- `TheMatter` ('the_matter'); label: The MATTER; language: th; collectors: th
+- `TheMomentum` ('the_momentum'); label: THE MOMENTUM; language: th; collectors: th
+- `Prachatai` ('prachatai'); label: Prachatai; language: th; collectors: th
+- `Ilaw` ('ilaw'); label: iLaw; language: th; collectors: th
+- `Beartai` ('beartai'); label: Beartai; language: th; collectors: th
+- `Siamphone` ('siamphone'); label: Siamphone; language: th; collectors: th
+- `Thairath` ('thairath'); label: Thairath; language: th; collectors: th
+- `Vnexpress` ('vnexpress'); label: VnExpress; language: vi; collectors: vn
+- `Vietnamplus` ('vietnamplus'); label: VietnamPlus; language: vi; collectors: vn
+- `TuoiTre` ('tuoi_tre'); label: Tuổi Trẻ; language: vi; collectors: vn
+- `ThanhNien` ('thanh_nien'); label: Thanh Niên; language: vi; collectors: vn
+- `DanTri` ('dan_tri'); label: Dân Trí; language: vi; collectors: vn
+- `NguoiLaoDong` ('nguoi_lao_dong'); label: Người Lao Động; language: vi; collectors: vn
+- `BaoTinTuc` ('bao_tin_tuc'); label: Báo Tin Tức; language: vi; collectors: vn
+- `Vneconomy` ('vneconomy'); label: VnEconomy; language: vi; collectors: vn
+- `Cafef` ('cafef'); label: CafeF; language: vi; collectors: vn
+- `Genk` ('genk'); label: GenK; language: vi; collectors: vn
+- `Tinhte` ('tinhte'); label: Tinhte; language: vi; collectors: vn
+- `Soha` ('soha'); label: Soha; language: vi; collectors: vn
+- `Cadn` ('cadn'); label: Báo Công An TP Đà Nẵng; language: vi; collectors: vn
+- `BaoDongThap` ('bao_dong_thap'); label: Báo Đồng Tháp; language: vi; collectors: vn
+- `Onet` ('onet'); label: Onet; language: pl; collectors: pl
+- `WirtualnaPolska` ('wirtualna_polska'); label: Wirtualna Polska; language: pl; collectors: pl
+- `PolsatNews` ('polsat_news'); label: Polsat News; language: pl; collectors: pl
+- `DziennikPl` ('dziennik_pl'); label: Dziennik.pl; language: pl; collectors: pl
+- `Fakt` ('fakt'); label: Fakt; language: pl; collectors: pl
+- `Rmf24` ('rmf24'); label: RMF24; language: pl; collectors: pl
+- `MoneyPl` ('money_pl'); label: Money.pl; language: pl; collectors: pl
+- `Wprost` ('wprost'); label: Wprost; language: pl; collectors: pl
+- `Epoznan` ('epoznan'); label: ePoznań; language: pl; collectors: pl
+- `Sabah` ('sabah'); label: Sabah; language: tr; collectors: tr
+- `Sozcu` ('sozcu'); label: Sözcü; language: tr; collectors: tr
+- `Haberturk` ('haberturk'); label: Habertürk; language: tr; collectors: tr
+- `YeniSafak` ('yeni_safak'); label: Yeni Şafak; language: tr; collectors: tr
+- `Karar` ('karar'); label: Karar; language: tr; collectors: tr
+- `AnadoluAjansi` ('anadolu_ajansi'); label: Anadolu Ajansı (AA); language: tr; collectors: tr
+- `Star` ('star'); label: Star; language: tr; collectors: tr
+- `MilliGazete` ('milli_gazete'); label: Millî Gazete; language: tr; collectors: tr
+- `Birgun` ('birgun'); label: BirGün; language: tr; collectors: tr
+- `Diken` ('diken'); label: Diken; language: tr; collectors: tr
+- `IndependentTurkce` ('independent_turkce'); label: Independent Türkçe; language: tr; collectors: tr
+- `IlFattoQuotidiano` ('il_fatto_quotidiano'); label: Il Fatto Quotidiano; language: it; collectors: it
+- `IlGiornale` ('il_giornale'); label: Il Giornale; language: it; collectors: it
+- `Linkiesta` ('linkiesta'); label: Linkiesta; language: it; collectors: it
+- `Formiche` ('formiche'); label: Formiche.net; language: it; collectors: it
+- `IlPiccolo` ('il_piccolo'); label: Il Piccolo; language: it; collectors: it
+- `LaNuovaSardegna` ('la_nuova_sardegna'); label: La Nuova Sardegna; language: it; collectors: it
+- `IlTirreno` ('il_tirreno'); label: Il Tirreno; language: it; collectors: it
+- `LaSicilia` ('la_sicilia'); label: La Sicilia; language: it; collectors: it
+- `DieWelt` ('die_welt'); label: Die Welt; language: de; collectors: de
+- `Bild` ('bild'); label: Bild; language: de; collectors: de
+- `NTv` ('n_tv'); label: n-tv; language: de; collectors: de
+- `Taz` ('taz'); label: taz; language: de; collectors: de
+- `KoelnerStadtAnzeiger` ('koelner_stadt_anzeiger'); label: Kölner Stadt-Anzeiger; language: de; collectors: de
+- `BerlinerZeitung` ('berliner_zeitung'); label: Berliner Zeitung; language: de; collectors: de
+- `Smh` ('smh'); label: Sydney Morning Herald; language: en; collectors: au
+- `TheAge` ('the_age'); label: The Age; language: en; collectors: au
+- `GuardianAustralia` ('guardian_australia'); label: The Guardian Australia; language: en; collectors: au
+- `NewsComAu` ('news_com_au'); label: news.com.au; language: en; collectors: au
+- `TheConversation` ('the_conversation'); label: The Conversation; language: en; collectors: au
+- `Crikey` ('crikey'); label: Crikey; language: en; collectors: au
+- `SevenNews` ('seven_news'); label: 7NEWS; language: en; collectors: au
+- `NineNews` ('nine_news'); label: 9News; language: en; collectors: au
+- `TheNightly` ('the_nightly'); label: The Nightly; language: en; collectors: au
+- `TheMandarin` ('the_mandarin'); label: The Mandarin; language: en; collectors: au
+- `RenewEconomy` ('renew_economy'); label: RenewEconomy; language: en; collectors: au
+- `NewcastleHerald` ('newcastle_herald'); label: Newcastle Herald; language: en; collectors: au
+- `IllawarraMercury` ('illawarra_mercury'); label: Illawarra Mercury; language: en; collectors: au
+- `CityhubSydney` ('cityhub_sydney'); label: CityHub Sydney; language: en; collectors: au
+- `BallaratCourier` ('ballarat_courier'); label: Ballarat Courier; language: en; collectors: au
+- `BendigoAdvertiser` ('bendigo_advertiser'); label: Bendigo Advertiser; language: en; collectors: au
+- `BorderMail` ('border_mail'); label: The Border Mail; language: en; collectors: au
+- `BrisbaneTimes` ('brisbane_times'); label: Brisbane Times; language: en; collectors: au
+- `TheWestAustralian` ('the_west_australian'); label: The West Australian; language: en; collectors: au
+- `Watoday` ('watoday'); label: WAtoday; language: en; collectors: au
+- `Perthnow` ('perthnow'); label: PerthNow; language: en; collectors: au
+- `SolsticeMedia` ('solstice_media'); label: Solstice Media; language: en; collectors: au
+- `TheExaminer` ('the_examiner'); label: The Examiner; language: en; collectors: au
+- `TheAdvocate` ('the_advocate'); label: The Advocate; language: en; collectors: au
+- `CanberraTimes` ('canberra_times'); label: Canberra Times; language: en; collectors: au
+- `CanberraWeekly` ('canberra_weekly'); label: Canberra Daily; language: en; collectors: au
+- `AliceSpringsNews` ('alice_springs_news'); label: Alice Springs News; language: en; collectors: au
+- `KatherineTimes` ('katherine_times'); label: Katherine Times; language: en; collectors: au
+- `FolhaDeSpaulo` ('folha_de_spaulo'); label: Folha de S.Paulo; language: pt; collectors: br
+- `R7` ('r7'); label: R7; language: pt; collectors: br
+- `ValorEconomico` ('valor_economico'); label: Valor Econômico; language: pt; collectors: br
+- `CorreioBraziliense` ('correio_braziliense'); label: Correio Braziliense; language: pt; collectors: br
+- `CartaCapital` ('carta_capital'); label: Carta Capital; language: pt; collectors: br
+- `Metropoles` ('metropoles'); label: Metrópoles; language: pt; collectors: br
+- `Poder360` ('poder360'); label: Poder360; language: pt; collectors: br
+- `CnnBrasil` ('cnn_brasil'); label: CNN Brasil; language: pt; collectors: br
+- `BbcBrasil` ('bbc_brasil'); label: BBC Brasil; language: pt; collectors: br
+- `BrasilDeFato` ('brasil_de_fato'); label: Brasil de Fato; language: pt; collectors: br
+- `AgenciaBrasil` ('agencia_brasil'); label: Agência Brasil; language: pt; collectors: br
+- `Veja` ('veja'); label: Veja; language: pt; collectors: br
+- `TheInterceptBrasil` ('the_intercept_brasil'); label: The Intercept Brasil; language: pt; collectors: br
+- `Infomoney` ('infomoney'); label: InfoMoney; language: pt; collectors: br
+- `Exame` ('exame'); label: Exame; language: pt; collectors: br
+- `EpocaNegocios` ('epoca_negocios'); label: Época Negócios; language: pt; collectors: br
+- `Jota` ('jota'); label: Jota; language: pt; collectors: br
+- `Conjur` ('conjur'); label: ConJur; language: pt; collectors: br
+- `OAntagonista` ('o_antagonista'); label: O Antagonista; language: pt; collectors: br
+- `AgenciaPublica` ('agencia_publica'); label: Agência Pública; language: pt; collectors: br
+- `DwBrasil` ('dw_brasil'); label: DW Brasil; language: pt; collectors: br
+- `RfiBrasil` ('rfi_brasil'); label: RFI Brasil; language: pt; collectors: br
+- `OlharDigital` ('olhar_digital'); label: Olhar Digital; language: pt; collectors: br
+- `CanalTech` ('canal_tech'); label: Canaltech; language: pt; collectors: br
+- `RevistaPiaui` ('revista_piaui'); label: Revista Piauí; language: pt; collectors: br
+- `Extra` ('extra'); label: Extra; language: pt; collectors: br
+- `EstadoDeMinas` ('estado_de_minas'); label: Estado de Minas; language: pt; collectors: br
+- `TribunaDoParana` ('tribuna_do_parana'); label: Tribuna do Paraná; language: pt; collectors: br
+- `NdMais` ('nd_mais'); label: ND Mais; language: pt; collectors: br
+- `Dol` ('dol'); label: DOL - Diário Online; language: pt; collectors: br
+- `JornalOpcao` ('jornal_opcao'); label: Jornal Opção; language: pt; collectors: br
+- `OImparcial` ('o_imparcial'); label: O Imparcial; language: pt; collectors: br
+- `TribunaDoNorte` ('tribuna_do_norte'); label: Tribuna do Norte; language: pt; collectors: br
+- `JornalDeBrasilia` ('jornal_de_brasilia'); label: Jornal de Brasília; language: pt; collectors: br
+- `CbcNews` ('cbc_news'); label: CBC News; language: en; collectors: ca
+- `GlobeAndMail` ('globe_and_mail'); label: The Globe and Mail; language: en; collectors: ca
+- `NationalPost` ('national_post'); label: National Post; language: en; collectors: ca
+- `GlobalNews` ('global_news'); label: Global News; language: en; collectors: ca
+- `FinancialPost` ('financial_post'); label: Financial Post; language: en; collectors: ca
+- `TheNarwhal` ('the_narwhal'); label: The Narwhal; language: en; collectors: ca
+- `VancouverSun` ('vancouver_sun'); label: Vancouver Sun; language: en; collectors: ca
+- `TheProvince` ('the_province'); label: The Province; language: en; collectors: ca
+- `CalgaryHerald` ('calgary_herald'); label: Calgary Herald; language: en; collectors: ca
+- `EdmontonJournal` ('edmonton_journal'); label: Edmonton Journal; language: en; collectors: ca
+- `SaskatoonStarphoenix` ('saskatoon_starphoenix'); label: Saskatoon StarPhoenix; language: en; collectors: ca
+- `ReginaLeaderPost` ('regina_leader_post'); label: Regina Leader-Post; language: en; collectors: ca
+- `WinnipegFreePress` ('winnipeg_free_press'); label: Winnipeg Free Press; language: en; collectors: ca
+- `OttawaCitizen` ('ottawa_citizen'); label: Ottawa Citizen; language: en; collectors: ca
+- `LondonFreePress` ('london_free_press'); label: London Free Press; language: en; collectors: ca
+- `MontrealGazette` ('montreal_gazette'); label: Montreal Gazette; language: en; collectors: ca
+- `TelegraphJournal` ('telegraph_journal'); label: Telegraph-Journal; language: en; collectors: ca
+- `ChronicleHerald` ('chronicle_herald'); label: Chronicle Herald; language: en; collectors: ca
+- `GuardianPei` ('guardian_pei'); label: The Guardian; language: en; collectors: ca
+- `TheTelegram` ('the_telegram'); label: The Telegram; language: en; collectors: ca
+- `WatsonDe` ('watson_de'); label: Watson (German edition); language: de; collectors: ch
+- `Nau` ('nau'); label: Nau.ch; language: de; collectors: ch
+- `Suedostschweiz` ('suedostschweiz'); label: Südostschweiz; language: de; collectors: ch
+- `InsideParadeplatz` ('inside_paradeplatz'); label: Inside Paradeplatz; language: de; collectors: ch
+- `WatsonFr` ('watson_fr'); label: Watson (French edition); language: fr; collectors: ch
+- `Ghi` ('ghi'); label: GHI (Genève Home Informations); language: fr; collectors: ch
+- `CorriereDelTicino` ('corriere_del_ticino'); label: Corriere del Ticino; language: it; collectors: ch
+- `Ticinonews` ('ticinonews'); label: Ticinonews; language: it; collectors: ch
+- `LaRegione` ('la_regione'); label: laRegione; language: it; collectors: ch
+- `Ynet` ('ynet'); label: Ynet; language: he; collectors: il
+- `Walla` ('walla'); label: Walla; language: he; collectors: il
+- `HaaretzHe` ('haaretz_he'); label: Haaretz (Hebrew); language: he; collectors: il
+- `Themarker` ('themarker'); label: TheMarker; language: he; collectors: il
+- `GlobesHe` ('globes_he'); label: Globes (Hebrew); language: he; collectors: il
+- `Jpost` ('jpost'); label: The Jerusalem Post; language: en; collectors: il-en
+- `HaaretzEn` ('haaretz_en'); label: Haaretz (English); language: en; collectors: il-en
+- `Ynetnews` ('ynetnews'); label: Ynetnews; language: en; collectors: il-en
+- `ArutzSheva` ('arutz_sheva'); label: Arutz Sheva (Israel National News); language: en; collectors: il-en
+- `I24newsEn` ('i24news_en'); label: i24NEWS (English); language: en; collectors: il-en
+- `GlobesEn` ('globes_en'); label: Globes (English); language: en; collectors: il-en
+- `DainikJagran` ('dainik_jagran'); label: Dainik Jagran; language: hi; collectors: in
+- `AmarUjala` ('amar_ujala'); label: Amar Ujala; language: hi; collectors: in
+- `DainikBhaskar` ('dainik_bhaskar'); label: Dainik Bhaskar; language: hi; collectors: in
+- `LiveHindustan` ('live_hindustan'); label: Live Hindustan; language: hi; collectors: in
+- `NavbharatTimes` ('navbharat_times'); label: Navbharat Times; language: hi; collectors: in
+- `Patrika` ('patrika'); label: Patrika; language: hi; collectors: in
+- `AbpLive` ('abp_live'); label: ABP Live; language: hi; collectors: in
+- `AajTak` ('aaj_tak'); label: Aaj Tak; language: hi; collectors: in
+- `IndiaTv` ('india_tv'); label: India TV News; language: hi; collectors: in
+- `TimesOfIndia` ('times_of_india'); label: Times of India; language: en; collectors: in-en
+- `HindustanTimes` ('hindustan_times'); label: Hindustan Times; language: en; collectors: in-en
+- `DeccanChronicle` ('deccan_chronicle'); label: Deccan Chronicle; language: en; collectors: in-en
+- `FreePressJournal` ('free_press_journal'); label: Free Press Journal; language: en; collectors: in-en
+- `EconomicTimes` ('economic_times'); label: Economic Times; language: en; collectors: in-en, in-finance
+- `Livemint` ('livemint'); label: LiveMint; language: en; collectors: in-en
+- `BusinessStandard` ('business_standard'); label: Business Standard; language: en; collectors: in-en, in-finance
+- `HinduBusinessline` ('hindu_businessline'); label: The Hindu BusinessLine; language: en; collectors: in-en, in-finance
+- `Medianama` ('medianama'); label: MediaNama; language: en; collectors: in-en
+- `Inc42` ('inc42'); label: Inc42; language: en; collectors: in-en, in-finance, startups-vc
+- `Ndtv` ('ndtv'); label: NDTV; language: en; collectors: in-en
+- `IndiaToday` ('india_today'); label: India Today; language: en; collectors: in-en
+- `News18` ('news18'); label: News18; language: en; collectors: in-en
+- `Scroll` ('scroll'); label: Scroll.in; language: en; collectors: in-en
+- `KoreaHerald` ('korea_herald'); label: The Korea Herald; language: en; collectors: kr-en
+- `KoreaTimes` ('korea_times'); label: The Korea Times; language: en; collectors: kr-en
+- `KoreaJoongangDaily` ('korea_joongang_daily'); label: Korea JoongAng Daily; language: en; collectors: kr-en
+- `YonhapEn` ('yonhap_en'); label: Yonhap News (English); language: en; collectors: kr-en
+- `DailyNk` ('daily_nk'); label: Daily NK; language: en; collectors: kr-en
+- `BusinessKorea` ('business_korea'); label: Business Korea; language: en; collectors: kr-en
+- `KoreaItTimes` ('korea_it_times'); label: Korea IT Times; language: en; collectors: kr-en
+- `NpoRadio1` ('npo_radio1'); label: NPO Radio 1; language: nl; collectors: nl
+- `Joop` ('joop'); label: Joop; language: nl; collectors: nl
+- `Quote` ('quote'); label: Quote; language: nl; collectors: nl
+- `OmroepBrabant` ('omroep_brabant'); label: Omroep Brabant; language: nl; collectors: nl
+- `AbanteTonite` ('abante_tonite'); label: Abante Tonite; language: tl; collectors: ph
+- `GmaUlatFilipino` ('gma_ulat_filipino'); label: GMA Ulat Filipino; language: tl; collectors: ph
+- `IlocosTimesIluko` ('ilocos_times_iluko'); label: The Ilocos Times (Iluko); language: ilo; collectors: ph
+- `BomboRadyoIloilo` ('bombo_radyo_iloilo'); label: Bombo Radyo Iloilo; language: hil; collectors: ph
+- `BomboRadyoBacolod` ('bombo_radyo_bacolod'); label: Bombo Radyo Bacolod; language: hil; collectors: ph
+- `BomboRadyoLegazpi` ('bombo_radyo_legazpi'); label: Bombo Radyo Legazpi; language: bcl; collectors: ph
+- `BomboRadyoNaga` ('bombo_radyo_naga'); label: Bombo Radyo Naga; language: bcl; collectors: ph
+- `LibertyTimes` ('liberty_times'); label: 自由時報 Liberty Times; language: zh; collectors: tw
+- `CnaZh` ('cna_zh'); label: 中央社 CNA Chinese; language: zh; collectors: tw
+- `Ettoday` ('ettoday'); label: ETtoday 新聞雲; language: zh; collectors: tw
+- `Pts` ('pts'); label: 公視新聞 PTS News; language: zh; collectors: tw
+- `Newtalk` ('newtalk'); label: 新頭殼 Newtalk; language: zh; collectors: tw
+- `EconomicDaily` ('economic_daily'); label: 經濟日報 Economic Daily News; language: zh; collectors: tw
+- `Ithome` ('ithome'); label: iThome; language: zh; collectors: tw
+- `Technews` ('technews'); label: 科技新報 TechNews; language: zh; collectors: tw
+- `StormMedia` ('storm_media'); label: 風傳媒 Storm Media; language: zh; collectors: tw
+- `Cdns` ('cdns'); label: 中華日報 China Daily News (Tainan); language: zh; collectors: tw
+- `CentralTaiwanTimes` ('central_taiwan_times'); label: 中台灣時報 Central Taiwan Times (Taichung); language: zh; collectors: tw
+- `Mint` ('mint'); label: Mint; language: en; collectors: in-finance
+- `NdtvProfit` ('ndtv_profit'); label: NDTV Profit; language: en; collectors: in-finance
+- `TheHinduBusiness` ('the_hindu_business'); label: The Hindu Business; language: en; collectors: in-finance
+- `HindustanTimesBusiness` ('hindustan_times_business'); label: Hindustan Times Business; language: en; collectors: in-finance
+- `IndianExpressBusiness` ('indian_express_business'); label: The Indian Express Business; language: en; collectors: in-finance
+- `BusinessToday` ('business_today'); label: Business Today; language: en; collectors: in-finance
+- `CnbcTv18` ('cnbc_tv18'); label: CNBC-TV18; language: en; collectors: in-finance
+- `OutlookBusiness` ('outlook_business'); label: Outlook Business; language: en; collectors: in-finance
+- `Yourstory` ('yourstory'); label: YourStory; language: en; collectors: in-finance, startups-vc
+- `Capitalmind` ('capitalmind'); label: Capitalmind; language: en; collectors: in-finance
+- `Vccircle` ('vccircle'); label: VCCircle; language: en; collectors: in-finance
+- `Taxguru` ('taxguru'); label: TaxGuru; language: en; collectors: in-finance
+- `Smestreet` ('smestreet'); label: SMEStreet; language: en; collectors: in-finance
+- `Goodreturns` ('goodreturns'); label: GoodReturns; language: en; collectors: in-finance
+- `Fivepaisa` ('5paisa'); label: 5paisa; language: en; collectors: in-finance
+- `CityAm` ('city_am'); label: City AM; language: en; collectors: uk-finance
+- `Proactive` ('proactive'); label: Proactive Investors UK; language: en; collectors: uk-finance
+- `BbcBusiness` ('bbc_business'); label: BBC News Business; language: en; collectors: uk-finance
+- `EveningStandardBusiness` ('evening_standard_business'); label: Evening Standard Business; language: en; collectors: uk-finance
+- `GuardianBusiness` ('guardian_business'); label: The Guardian Business; language: en; collectors: uk-finance
+- `IndependentBusiness` ('independent_business'); label: The Independent Business; language: en; collectors: uk-finance
+- `ThisIsMoney` ('this_is_money'); label: This is Money; language: en; collectors: uk-finance
+- `Moneyweek` ('moneyweek'); label: MoneyWeek; language: en; collectors: uk-finance
+- `MoneyMarketing` ('money_marketing'); label: Money Marketing; language: en; collectors: uk-finance
+- `WhichNews` ('which_news'); label: Which? News; language: en; collectors: uk-finance
+- `MortgageStrategy` ('mortgage_strategy'); label: Mortgage Strategy; language: en; collectors: uk-finance
+- `ProfessionalAdviser` ('professional_adviser'); label: Professional Adviser; language: en; collectors: uk-finance
+- `UkInvestorMagazine` ('uk_investor_magazine'); label: UK Investor Magazine; language: en; collectors: uk-finance
+- `ResolutionFoundation` ('resolution_foundation'); label: Resolution Foundation; language: en; collectors: uk-finance
+- `MoneyToTheMasses` ('money_to_the_masses'); label: Money to the Masses; language: en; collectors: uk-finance
+- `FinanceMagnates` ('finance_magnates'); label: Finance Magnates; language: en; collectors: uk-finance
+- `Bdaily` ('bdaily'); label: Bdaily; language: en; collectors: uk-finance
+- `BbcTech` ('bbc_tech'); label: BBC News Technology; language: en; collectors: uk-tech
+- `GuardianTech` ('guardian_tech'); label: The Guardian Technology; language: en; collectors: uk-tech
+- `IndependentTech` ('independent_tech'); label: The Independent Tech; language: en; collectors: uk-tech
+- `TheRegister` ('the_register'); label: The Register; language: en; collectors: uk-tech, us-tech
+- `ComputerWeekly` ('computer_weekly'); label: Computer Weekly; language: en; collectors: uk-tech
+- `Itpro` ('itpro'); label: ITPro; language: en; collectors: uk-tech
+- `SiliconUk` ('silicon_uk'); label: Silicon UK; language: en; collectors: uk-tech
+- `Techradar` ('techradar'); label: TechRadar; language: en; collectors: uk-tech, us-tech
+- `TechDigest` ('tech_digest'); label: Tech Digest; language: en; collectors: uk-tech
+- `TrustedReviews` ('trusted_reviews'); label: Trusted Reviews; language: en; collectors: uk-tech
+- `Stuff` ('stuff'); label: Stuff; language: en; collectors: uk-tech
+- `Uktn` ('uktn'); label: UKTN; language: en; collectors: uk-tech
+- `PocketLint` ('pocket_lint'); label: Pocket-lint; language: en; collectors: uk-tech
+- `ExpertReviews` ('expert_reviews'); label: Expert Reviews; language: en; collectors: uk-tech
+- `T3` ('t3'); label: T3; language: en; collectors: uk-tech
+- `TechAdvisor` ('tech_advisor'); label: Tech Advisor; language: en; collectors: uk-tech
+- `TechEu` ('tech_eu'); label: Tech.eu; language: en; collectors: uk-tech, startups-vc
+- `TheStack` ('the_stack'); label: The Stack; language: en; collectors: uk-tech
+- `Techround` ('techround'); label: TechRound; language: en; collectors: uk-tech, startups-vc
+- `StartupsCoUk` ('startups_co_uk'); label: Startups.co.uk; language: en; collectors: uk-tech, startups-vc
+- `GamesindustryBiz` ('gamesindustry_biz'); label: GamesIndustry.biz; language: en; collectors: uk-tech
+- `Eurogamer` ('eurogamer'); label: Eurogamer; language: en; collectors: uk-tech
+- `PocketgamerBiz` ('pocketgamer_biz'); label: PocketGamer.biz; language: en; collectors: uk-tech
+- `PcGamer` ('pc_gamer'); label: PC Gamer; language: en; collectors: uk-tech
+- `Cybernews` ('cybernews'); label: Cybernews; language: en; collectors: uk-tech
+- `InfosecurityMagazine` ('infosecurity_magazine'); label: Infosecurity Magazine; language: en; collectors: uk-tech
+- `SecurityJournalUk` ('security_journal_uk'); label: Security Journal UK; language: en; collectors: uk-tech
+- `Cnbc` ('cnbc'); label: CNBC; language: en; collectors: us-finance
+- `SeekingAlpha` ('seeking_alpha'); label: Seeking Alpha; language: en; collectors: us-finance
+- `BusinessInsider` ('business_insider'); label: Business Insider Markets; language: en; collectors: us-finance
+- `Benzinga` ('benzinga'); label: Benzinga; language: en; collectors: us-finance
+- `Marketbeat` ('marketbeat'); label: MarketBeat; language: en; collectors: us-finance
+- `Investorplace` ('investorplace'); label: InvestorPlace; language: en; collectors: us-finance
+- `WallSt247` ('wall_st_247'); label: 24/7 Wall St.; language: en; collectors: us-finance
+- `MotleyFool` ('motley_fool'); label: The Motley Fool; language: en; collectors: us-finance
+- `WolfStreet` ('wolf_street'); label: Wolf Street; language: en; collectors: us-finance
+- `CbsMoneywatch` ('cbs_moneywatch'); label: CBS MoneyWatch; language: en; collectors: us-finance
+- `NytBusiness` ('nyt_business'); label: The New York Times Business; language: en; collectors: us-finance
+- `Fortune` ('fortune'); label: Fortune; language: en; collectors: us-finance
+- `GuardianUsBusiness` ('guardian_us_business'); label: The Guardian US Business; language: en; collectors: us-finance
+- `Kiplinger` ('kiplinger'); label: Kiplinger; language: en; collectors: us-finance
+- `Nerdwallet` ('nerdwallet'); label: NerdWallet; language: en; collectors: us-finance
+- `NakedCapitalism` ('naked_capitalism'); label: Naked Capitalism; language: en; collectors: us-finance
+- `InvestorsBusinessDaily` ('investors_business_daily'); label: Investor's Business Daily; language: en; collectors: us-finance
+- `Forexlive` ('forexlive'); label: ForexLive; language: en; collectors: us-finance
+- `Finbold` ('finbold'); label: Finbold; language: en; collectors: us-finance
+- `Cointelegraph` ('cointelegraph'); label: Cointelegraph; language: en; collectors: us-finance
+- `Decrypt` ('decrypt'); label: Decrypt; language: en; collectors: us-finance
+- `Coinspeaker` ('coinspeaker'); label: Coinspeaker; language: en; collectors: us-finance
+- `FinancialPlanning` ('financial_planning'); label: Financial Planning; language: en; collectors: us-finance
+- `Quartz` ('quartz'); label: Quartz; language: en; collectors: us-finance
+- `Aier` ('aier'); label: AIER; language: en; collectors: us-finance
+- `MishTalk` ('mish_talk'); label: Mish Talk; language: en; collectors: us-finance
+- `TheBigPicture` ('the_big_picture'); label: The Big Picture; language: en; collectors: us-finance
+- `OilpriceCom` ('oilprice_com'); label: OilPrice.com; language: en; collectors: us-finance
+- `MiningCom` ('mining_com'); label: Mining.com; language: en; collectors: us-finance, energy-climate
+- `FoxBusiness` ('fox_business'); label: Fox Business; language: en; collectors: us-finance
+- `Entrepreneur` ('entrepreneur'); label: Entrepreneur; language: en; collectors: us-finance
+- `Techcrunch` ('techcrunch'); label: TechCrunch; language: en; collectors: us-tech
+- `TheVerge` ('the_verge'); label: The Verge; language: en; collectors: us-tech
+- `Wired` ('wired'); label: WIRED; language: en; collectors: us-tech
+- `Engadget` ('engadget'); label: Engadget; language: en; collectors: us-tech
+- `Cnet` ('cnet'); label: CNET; language: en; collectors: us-tech
+- `Gizmodo` ('gizmodo'); label: Gizmodo; language: en; collectors: us-tech
+- `Mashable` ('mashable'); label: Mashable; language: en; collectors: us-tech
+- `ArsTechnica` ('ars_technica'); label: Ars Technica; language: en; collectors: us-tech
+- `MitTechnologyReview` ('mit_technology_review'); label: MIT Technology Review; language: en; collectors: us-tech
+- `Geekwire` ('geekwire'); label: GeekWire; language: en; collectors: us-tech
+- `Venturebeat` ('venturebeat'); label: VentureBeat; language: en; collectors: us-tech
+- `Zdnet` ('zdnet'); label: ZDNet; language: en; collectors: us-tech
+- `TomsHardware` ('toms_hardware'); label: Tom's Hardware; language: en; collectors: us-tech
+- `Nineto5mac` ('9to5mac'); label: 9to5Mac; language: en; collectors: us-tech
+- `Nineto5google` ('9to5google'); label: 9to5Google; language: en; collectors: us-tech
+- `AndroidCentral` ('android_central'); label: Android Central; language: en; collectors: us-tech
+- `AndroidPolice` ('android_police'); label: Android Police; language: en; collectors: us-tech
+- `Macrumors` ('macrumors'); label: MacRumors; language: en; collectors: us-tech
+- `Appleinsider` ('appleinsider'); label: AppleInsider; language: en; collectors: us-tech
+- `Techspot` ('techspot'); label: TechSpot; language: en; collectors: us-tech
+- `HowToGeek` ('how_to_geek'); label: How-To Geek; language: en; collectors: us-tech
+- `Pcworld` ('pcworld'); label: PCWorld; language: en; collectors: us-tech
+- `Hackernoon` ('hackernoon'); label: HackerNoon; language: en; collectors: us-tech, startups-vc
+- `Hackaday` ('hackaday'); label: Hackaday; language: en; collectors: us-tech
+- `TheNextWeb` ('the_next_web'); label: The Next Web; language: en; collectors: us-tech
+- `Siliconangle` ('siliconangle'); label: SiliconANGLE; language: en; collectors: us-tech
+- `SiliconRepublic` ('silicon_republic'); label: Silicon Republic; language: en; collectors: us-tech
+- `Techrepublic` ('techrepublic'); label: TechRepublic; language: en; collectors: us-tech
+- `Infoworld` ('infoworld'); label: InfoWorld; language: en; collectors: us-tech
+- `NetworkWorld` ('network_world'); label: Network World; language: en; collectors: us-tech
+- `CsoOnline` ('cso_online'); label: CSO Online; language: en; collectors: us-tech
+- `Bleepingcomputer` ('bleepingcomputer'); label: BleepingComputer; language: en; collectors: us-tech
+- `KrebsOnSecurity` ('krebs_on_security'); label: Krebs on Security; language: en; collectors: us-tech
+- `TheHackerNews` ('the_hacker_news'); label: The Hacker News; language: en; collectors: us-tech
+- `DarkReading` ('dark_reading'); label: Dark Reading; language: en; collectors: us-tech
+- `Securityweek` ('securityweek'); label: SecurityWeek; language: en; collectors: us-tech
+- `TheRecord` ('the_record'); label: The Record; language: en; collectors: us-tech, defense
+- `IeeeSpectrum` ('ieee_spectrum'); label: IEEE Spectrum; language: en; collectors: us-tech
+- `DigitalTrends` ('digital_trends'); label: Digital Trends; language: en; collectors: us-tech
+- `AndroidAuthority` ('android_authority'); label: Android Authority; language: en; collectors: us-tech
+- `Gsmarena` ('gsmarena'); label: GSMArena; language: en; collectors: us-tech
+- `WindowsCentral` ('windows_central'); label: Windows Central; language: en; collectors: us-tech
+- `XdaDevelopers` ('xda_developers'); label: XDA Developers; language: en; collectors: us-tech
+- `Notebookcheck` ('notebookcheck'); label: Notebookcheck; language: en; collectors: us-tech
+- `Techdirt` ('techdirt'); label: Techdirt; language: en; collectors: us-tech
+- `Nextgov` ('nextgov'); label: Nextgov; language: en; collectors: us-tech
+- `Fedscoop` ('fedscoop'); label: FedScoop; language: en; collectors: us-tech
+- `Statescoop` ('statescoop'); label: StateScoop; language: en; collectors: us-tech
+- `TomsGuide` ('toms_guide'); label: Tom's Guide; language: en; collectors: us-tech
+- `Sdxcentral` ('sdxcentral'); label: SDxCentral; language: en; collectors: us-tech
+- `Extremetech` ('extremetech'); label: ExtremeTech; language: en; collectors: us-tech
+- `Spacenews` ('spacenews'); label: SpaceNews; language: en; collectors: us-tech, defense
+- `SpaceCom` ('space_com'); label: Space.com; language: en; collectors: us-tech
+- `SpaceflightNow` ('spaceflight_now'); label: Spaceflight Now; language: en; collectors: us-tech
+- `Nasaspaceflight` ('nasaspaceflight'); label: NASASpaceflight; language: en; collectors: us-tech
+- `PayloadSpace` ('payload_space'); label: Payload; language: en; collectors: us-tech, defense, startups-vc
+- `ViaSatellite` ('via_satellite'); label: Via Satellite; language: en; collectors: us-tech
+- `Spacepolicyonline` ('spacepolicyonline'); label: SpacePolicyOnline; language: en; collectors: us-tech, defense
+- `UniverseToday` ('universe_today'); label: Universe Today; language: en; collectors: us-tech
+- `PlanetarySociety` ('planetary_society'); label: The Planetary Society; language: en; collectors: us-tech
+- `Spaceq` ('spaceq'); label: SpaceQ; language: en; collectors: us-tech
+- `BreakingDefenseSpace` ('breaking_defense_space'); label: Breaking Defense (Space); language: en; collectors: us-tech
+- `Esa` ('esa'); label: ESA Space News; language: en; collectors: us-tech
+- `Semiwiki` ('semiwiki'); label: SemiWiki; language: en; collectors: us-tech
+- `EenewsEurope` ('eenews_europe'); label: eeNews Europe; language: en; collectors: us-tech
+- `ElectronicsWeekly` ('electronics_weekly'); label: Electronics Weekly; language: en; collectors: us-tech
+- `SemiconductorDigest` ('semiconductor_digest'); label: Semiconductor Digest; language: en; collectors: us-tech
+- `ChipsAndCheese` ('chips_and_cheese'); label: Chips and Cheese; language: en; collectors: us-tech
+- `NvidiaTechnicalBlog` ('nvidia_technical_blog'); label: NVIDIA Technical Blog; language: en; collectors: us-tech
+- `Servethehome` ('servethehome'); label: ServeTheHome; language: en; collectors: us-tech
+- `TheNextPlatform` ('the_next_platform'); label: The Next Platform; language: en; collectors: us-tech
+- `DatacenterDynamics` ('datacenter_dynamics'); label: Data Center Dynamics; language: en; collectors: us-tech
+- `DatacenterKnowledge` ('datacenter_knowledge'); label: Data Center Knowledge; language: en; collectors: us-tech
+- `BreakingDefense` ('breaking_defense'); label: Breaking Defense; language: en; collectors: defense
+- `DefenseOne` ('defense_one'); label: Defense One; language: en; collectors: defense
+- `DefenseNews` ('defense_news'); label: Defense News; language: en; collectors: defense
+- `MilitaryTimes` ('military_times'); label: Military Times; language: en; collectors: defense
+- `TheWarZone` ('the_war_zone'); label: The War Zone; language: en; collectors: defense
+- `Defensescoop` ('defensescoop'); label: DefenseScoop; language: en; collectors: defense
+- `TaskAndPurpose` ('task_and_purpose'); label: Task & Purpose; language: en; collectors: defense
+- `DefenseBlog` ('defense_blog'); label: Defence Blog; language: en; collectors: defense
+- `Executivegov` ('executivegov'); label: ExecutiveGov; language: en; collectors: defense
+- `EurasianTimes` ('eurasian_times'); label: EurAsian Times; language: en; collectors: defense
+- `Defensetalks` ('defensetalks'); label: DefenseTalks; language: en; collectors: defense
+- `GlobalDefenseCorp` ('global_defense_corp'); label: Global Defense Corp; language: en; collectors: defense
+- `DefenseMirror` ('defense_mirror'); label: Defense Mirror; language: en; collectors: defense
+- `MilitaryAerospace` ('military_aerospace'); label: Military & Aerospace Electronics; language: en; collectors: defense
+- `UsniNews` ('usni_news'); label: USNI News; language: en; collectors: defense
+- `Seapower` ('seapower'); label: Seapower; language: en; collectors: defense
+- `NavalToday` ('naval_today'); label: Naval Today; language: en; collectors: defense
+- `NavyLookout` ('navy_lookout'); label: Navy Lookout; language: en; collectors: defense
+- `NavalTechnology` ('naval_technology'); label: Naval Technology; language: en; collectors: defense
+- `ArmyTechnology` ('army_technology'); label: Army Technology; language: en; collectors: defense
+- `AirforceTechnology` ('airforce_technology'); label: Airforce Technology; language: en; collectors: defense
+- `AirSpaceForces` ('air_space_forces'); label: Air & Space Forces Magazine; language: en; collectors: defense
+- `TheAviationist` ('the_aviationist'); label: The Aviationist; language: en; collectors: defense
+- `Aerotime` ('aerotime'); label: AeroTime; language: en; collectors: defense
+- `SoldierSystems` ('soldier_systems'); label: Soldier Systems Daily; language: en; collectors: defense
+- `ArmadaInternational` ('armada_international'); label: Armada International; language: en; collectors: defense
+- `Sofrep` ('sofrep'); label: SOFREP; language: en; collectors: defense
+- `NavalNews` ('naval_news'); label: Naval News; language: en; collectors: defense
+- `Gcaptain` ('gcaptain'); label: gCaptain; language: en; collectors: defense, supply-chain
+- `Dronexl` ('dronexl'); label: DroneXL; language: en; collectors: defense
+- `Dronedj` ('dronedj'); label: DroneDJ; language: en; collectors: defense
+- `Dronelife` ('dronelife'); label: DroneLife; language: en; collectors: defense
+- `SuasNews` ('suas_news'); label: sUAS News; language: en; collectors: defense
+- `UnmannedAirspace` ('unmanned_airspace'); label: Unmanned Airspace; language: en; collectors: defense
+- `Cyberscoop` ('cyberscoop'); label: CyberScoop; language: en; collectors: defense
+- `IndustrialCyber` ('industrial_cyber'); label: Industrial Cyber; language: en; collectors: defense
+- `EuropeanSpaceflight` ('european_spaceflight'); label: European Spaceflight; language: en; collectors: defense
+- `TheCyberwire` ('the_cyberwire'); label: The CyberWire; language: en; collectors: defense
+- `WarOnTheRocks` ('war_on_the_rocks'); label: War on the Rocks; language: en; collectors: defense
+- `Rand` ('rand'); label: RAND; language: en; collectors: defense
+- `AtlanticCouncil` ('atlantic_council'); label: Atlantic Council; language: en; collectors: defense
+- `Stimson` ('stimson'); label: Stimson Center; language: en; collectors: defense
+- `ModernWarInstitute` ('modern_war_institute'); label: Modern War Institute; language: en; collectors: defense
+- `RusiCommentary` ('rusi_commentary'); label: RUSI Commentary; language: en; collectors: defense
+- `Cimsec` ('cimsec'); label: CIMSEC; language: en; collectors: defense
+- `ThinkDefence` ('think_defence'); label: Think Defence; language: en; collectors: defense
+- `LongWarJournal` ('long_war_journal'); label: Long War Journal; language: en; collectors: defense
+- `JustSecurity` ('just_security'); label: Just Security; language: en; collectors: defense
+- `CipherBrief` ('cipher_brief'); label: The Cipher Brief; language: en; collectors: defense
+- `DefensePriorities` ('defense_priorities'); label: Defense Priorities; language: en; collectors: defense
+- `SmallWarsJournal` ('small_wars_journal'); label: Small Wars Journal; language: en; collectors: defense
+- `ResponsibleStatecraft` ('responsible_statecraft'); label: Responsible Statecraft; language: en; collectors: defense
+- `Cepa` ('cepa'); label: CEPA; language: en; collectors: defense
+- `Icds` ('icds'); label: ICDS; language: en; collectors: defense
+- `Bellingcat` ('bellingcat'); label: Bellingcat; language: en; collectors: defense
+- `E19fortyfive` ('e19fortyfive'); label: 19FortyFive; language: en; collectors: defense
+- `NationalInterest` ('national_interest'); label: The National Interest; language: en; collectors: defense
+- `IssEuropa` ('iss_europa'); label: EU Institute for Security Studies; language: en; collectors: defense
+- `Cdfai` ('cdfai'); label: CDA Institute; language: en; collectors: defense
+- `Ploughshares` ('ploughshares'); label: Ploughshares Fund; language: en; collectors: defense
+- `Chinatalk` ('chinatalk'); label: ChinaTalk; language: en; collectors: defense
+- `GlobalSecurityReview` ('global_security_review'); label: Global Security Review; language: en; collectors: defense
+- `GeopoliticalMonitor` ('geopolitical_monitor'); label: Geopolitical Monitor; language: en; collectors: defense
+- `MilitaryHistoryNow` ('military_history_now'); label: Military History Now; language: en; collectors: defense
+- `FederalNewsNetworkDefense` ('federal_news_network_defense'); label: Federal News Network Defense; language: en; collectors: defense
+- `GovexecDefense` ('govexec_defense'); label: Government Executive Defense; language: en; collectors: defense
+- `DodNews` ('dod_news'); label: U.S. Department of Defense (defense.gov); language: en; collectors: defense
+- `AfMil` ('af_mil'); label: U.S. Air Force (af.mil); language: en; collectors: defense
+- `UkMod` ('uk_mod'); label: UK Ministry of Defence; language: en; collectors: defense
+- `Gao` ('gao'); label: GAO Reports; language: en; collectors: defense
+- `Dvids` ('dvids'); label: DVIDS; language: en; collectors: defense
+- `GovUkDstl` ('gov_uk_dstl'); label: UK MoD science and cyber (gov.uk); language: en; collectors: defense
+- `UkDefenceJournal` ('uk_defence_journal'); label: UK Defence Journal; language: en; collectors: defense
+- `EuroDefenceNews` ('euro_defence_news'); label: European Security & Defence; language: en; collectors: defense
+- `DefenceIndustryEurope` ('defence_industry_europe'); label: Defence Industry Europe; language: en; collectors: defense
+- `Defence24` ('defence24'); label: Defence24; language: en; collectors: defense
+- `Armyinform` ('armyinform'); label: Army Inform (Ukraine MoD); language: en; collectors: defense
+- `KyivIndependentNews` ('kyiv_independent_news'); label: Kyiv Independent; language: en; collectors: defense
+- `KyivPost` ('kyiv_post'); label: Kyiv Post; language: en; collectors: defense
+- `AsianMilitaryReview` ('asian_military_review'); label: Asian Military Review; language: en; collectors: defense
+- `AspiStrategist` ('aspi_strategist'); label: The Strategist (ASPI); language: en; collectors: defense
+- `TheDiplomat` ('the_diplomat'); label: The Diplomat; language: en; collectors: defense
+- `IndianDefenceReview` ('indian_defence_review'); label: Indian Defence Review; language: en; collectors: defense
+- `DefenceSecurityAsia` ('defence_security_asia'); label: Defence Security Asia; language: en; collectors: defense
+- `Idrw` ('idrw'); label: IDRW; language: en; collectors: defense
+- `BharatShakti` ('bharat_shakti'); label: Bharat Shakti; language: en; collectors: defense
+- `TheprintDefence` ('theprint_defence'); label: ThePrint Defence; language: en; collectors: defense
+- `LowyInterpreter` ('lowy_interpreter'); label: The Interpreter (Lowy Institute); language: en; collectors: defense
+- `MilitaryAfrica` ('military_africa'); label: Military Africa; language: en; collectors: defense
+- `Defenceweb` ('defenceweb'); label: defenceWeb; language: en; collectors: defense
+- `AdfMagazine` ('adf_magazine'); label: Africa Defense Forum; language: en; collectors: defense
+- `AlmaCenter` ('alma_center'); label: Alma Research and Education Center; language: en; collectors: defense
+- `Oilprice` ('oilprice'); label: OilPrice.com; language: en; collectors: energy-climate
+- `OffshoreTechnology` ('offshore_technology'); label: Offshore Technology; language: en; collectors: energy-climate
+- `OilGasJournal` ('oil_gas_journal'); label: Oil & Gas Journal; language: en; collectors: energy-climate
+- `OffshoreEnergy` ('offshore_energy'); label: Offshore Energy; language: en; collectors: energy-climate
+- `OffshoreEngineer` ('offshore_engineer'); label: Offshore Engineer; language: en; collectors: energy-climate
+- `OffshoreMagazine` ('offshore_magazine'); label: Offshore Magazine; language: en; collectors: energy-climate
+- `DrillingContractor` ('drilling_contractor'); label: Drilling Contractor; language: en; collectors: energy-climate
+- `LngPrime` ('lng_prime'); label: LNG Prime; language: en; collectors: energy-climate
+- `EnergyConnects` ('energy_connects'); label: Energy Connects; language: en; collectors: energy-climate
+- `WorldOil` ('world_oil'); label: World Oil; language: en; collectors: energy-climate
+- `Oilandgas360` ('oilandgas360'); label: OilandGas360; language: en; collectors: energy-climate
+- `HydrocarbonsTechnology` ('hydrocarbons_technology'); label: Hydrocarbons Technology; language: en; collectors: energy-climate
+- `EnergyNewsBiz` ('energy_news_biz'); label: Energy News (energynews.biz); language: en; collectors: energy-climate
+- `GasOutlook` ('gas_outlook'); label: Gas Outlook; language: en; collectors: energy-climate
+- `TheNationalEnergy` ('the_national_energy'); label: The National (Energy); language: en; collectors: energy-climate
+- `Doomberg` ('doomberg'); label: Doomberg; language: en; collectors: energy-climate
+- `UtilityDive` ('utility_dive'); label: Utility Dive; language: en; collectors: energy-climate
+- `PowerMagazine` ('power_magazine'); label: POWER Magazine; language: en; collectors: energy-climate
+- `EnergyCentral` ('energy_central'); label: Energy Central; language: en; collectors: energy-climate
+- `TdWorld` ('td_world'); label: T&D World; language: en; collectors: energy-climate
+- `PowerTechnology` ('power_technology'); label: Power Technology; language: en; collectors: energy-climate
+- `NsEnergy` ('ns_energy'); label: NS Energy; language: en; collectors: energy-climate
+- `LatitudeMedia` ('latitude_media'); label: Latitude Media; language: en; collectors: energy-climate, startups-vc
+- `CanaryMedia` ('canary_media'); label: Canary Media; language: en; collectors: energy-climate
+- `EnergyMonitor` ('energy_monitor'); label: Energy Monitor; language: en; collectors: energy-climate
+- `EqMag` ('eq_mag'); label: EQ Mag Pro; language: en; collectors: energy-climate
+- `Ofgem` ('ofgem'); label: Ofgem; language: en; collectors: energy-climate
+- `EnergyMagazineAu` ('energy_magazine_au'); label: Energy Magazine (Australia); language: en; collectors: energy-climate
+- `Cleantechnica` ('cleantechnica'); label: CleanTechnica; language: en; collectors: energy-climate
+- `PvMagazine` ('pv_magazine'); label: pv magazine International; language: en; collectors: energy-climate
+- `PvMagazineUsa` ('pv_magazine_usa'); label: pv magazine USA; language: en; collectors: energy-climate
+- `SolarPowerWorld` ('solar_power_world'); label: Solar Power World; language: en; collectors: energy-climate
+- `OffshoreWindBiz` ('offshore_wind_biz'); label: offshoreWIND.biz; language: en; collectors: energy-climate
+- `RenewsBiz` ('renews_biz'); label: reNEWS; language: en; collectors: energy-climate
+- `SolarQuarter` ('solar_quarter'); label: SolarQuarter; language: en; collectors: energy-climate
+- `EnergyStorageNews` ('energy_storage_news'); label: Energy-Storage.news; language: en; collectors: energy-climate
+- `EssNews` ('ess_news'); label: ESS News; language: en; collectors: energy-climate
+- `BatteriesNews` ('batteries_news'); label: Batteries News; language: en; collectors: energy-climate
+- `AceeeBlog` ('aceee_blog'); label: ACEEE Blog; language: en; collectors: energy-climate
+- `Ehpa` ('ehpa'); label: European Heat Pump Association; language: en; collectors: energy-climate
+- `GreenBuildingAdvisor` ('green_building_advisor'); label: Green Building Advisor; language: en; collectors: energy-climate
+- `Electrek` ('electrek'); label: Electrek; language: en; collectors: energy-climate
+- `Electrive` ('electrive'); label: electrive; language: en; collectors: energy-climate
+- `Insideevs` ('insideevs'); label: InsideEVs; language: en; collectors: energy-climate
+- `ChargedEvs` ('charged_evs'); label: CHARGED Electric Vehicles; language: en; collectors: energy-climate
+- `TheDriven` ('the_driven'); label: The Driven; language: en; collectors: energy-climate
+- `Cnevpost` ('cnevpost'); label: CnEVPost; language: en; collectors: energy-climate
+- `WorldNuclearNews` ('world_nuclear_news'); label: World Nuclear News; language: en; collectors: energy-climate
+- `AnsNuclearNewswire` ('ans_nuclear_newswire'); label: ANS Nuclear Newswire; language: en; collectors: energy-climate
+- `NeutronBytes` ('neutron_bytes'); label: Neutron Bytes; language: en; collectors: energy-climate
+- `HydrogenCentral` ('hydrogen_central'); label: Hydrogen Central; language: en; collectors: energy-climate
+- `HydrogenFuelNews` ('hydrogen_fuel_news'); label: Hydrogen Fuel News; language: en; collectors: energy-climate
+- `MiningTechnology` ('mining_technology'); label: Mining Technology; language: en; collectors: energy-climate
+- `NorthernMiner` ('northern_miner'); label: The Northern Miner; language: en; collectors: energy-climate
+- `CarbonBrief` ('carbon_brief'); label: Carbon Brief; language: en; collectors: energy-climate
+- `ClimateHomeNews` ('climate_home_news'); label: Climate Home News; language: en; collectors: energy-climate
+- `InsideClimateNews` ('inside_climate_news'); label: Inside Climate News; language: en; collectors: energy-climate
+- `Grist` ('grist'); label: Grist; language: en; collectors: energy-climate
+- `Heatmap` ('heatmap'); label: Heatmap News; language: en; collectors: energy-climate
+- `YaleClimateConnections` ('yale_climate_connections'); label: Yale Climate Connections; language: en; collectors: energy-climate
+- `YaleE360` ('yale_e360'); label: Yale Environment 360; language: en; collectors: energy-climate
+- `Mongabay` ('mongabay'); label: Mongabay News; language: en; collectors: energy-climate
+- `DialogueEarth` ('dialogue_earth'); label: Dialogue Earth; language: en; collectors: energy-climate
+- `Desmog` ('desmog'); label: DeSmog; language: en; collectors: energy-climate
+- `TheConversationEnvironment` ('the_conversation_environment'); label: The Conversation: Environment; language: en; collectors: energy-climate
+- `RealClimate` ('real_climate'); label: RealClimate; language: en; collectors: energy-climate
+- `GuardianClimate` ('guardian_climate'); label: Guardian Climate Crisis; language: en; collectors: energy-climate
+- `Volts` ('volts'); label: Volts; language: en; collectors: energy-climate
+- `ClimateBrink` ('climate_brink'); label: The Climate Brink; language: en; collectors: energy-climate
+- `SustainabilityByNumbers` ('sustainability_by_numbers'); label: Sustainability by Numbers; language: en; collectors: energy-climate
+- `TheRevelator` ('the_revelator'); label: The Revelator; language: en; collectors: energy-climate
+- `SciencedailyEnergy` ('sciencedaily_energy'); label: ScienceDaily Energy Technology; language: en; collectors: energy-climate
+- `LegalPlanet` ('legal_planet'); label: Legal Planet; language: en; collectors: energy-climate
+- `EnergyTransitionOrg` ('energy_transition_org'); label: Energy Transition (Heinrich Boell Foundation); language: en; collectors: energy-climate
+- `HarvardCorpgov` ('harvard_corpgov'); label: Harvard Law School Forum on Corporate Governance; language: en; collectors: energy-climate
+- `NprClimate` ('npr_climate'); label: NPR Climate; language: en; collectors: energy-climate
+- `EsgToday` ('esg_today'); label: ESG Today; language: en; collectors: energy-climate
+- `Trellis` ('trellis'); label: Trellis; language: en; collectors: energy-climate, startups-vc
+- `ClimateAndCapital` ('climate_and_capital'); label: Climate & Capital Media; language: en; collectors: energy-climate
+- `Edie` ('edie'); label: edie; language: en; collectors: energy-climate
+- `Ctvc` ('ctvc'); label: CTVC (Sightline Climate); language: en; collectors: energy-climate
+- `CorporateKnights` ('corporate_knights'); label: Corporate Knights; language: en; collectors: energy-climate
+- `EsgDive` ('esg_dive'); label: ESG Dive; language: en; collectors: energy-climate
+- `SustainableBrands` ('sustainable_brands'); label: Sustainable Brands; language: en; collectors: energy-climate
+- `EiaTodayInEnergy` ('eia_today_in_energy'); label: EIA Today in Energy; language: en; collectors: energy-climate
+- `EnergyInnovation` ('energy_innovation'); label: Energy Innovation; language: en; collectors: energy-climate
+- `EnergyAtHaas` ('energy_at_haas'); label: Energy Institute at Haas; language: en; collectors: energy-climate
+- `ClimatePolicyInitiative` ('climate_policy_initiative'); label: Climate Policy Initiative; language: en; collectors: energy-climate
+- `EfiFoundation` ('efi_foundation'); label: Energy Futures Initiative; language: en; collectors: energy-climate
+- `UsDoeArticles` ('us_doe_articles'); label: US DOE Articles; language: en; collectors: energy-climate
+- `Catf` ('catf'); label: Clean Air Task Force; language: en; collectors: energy-climate
+- `EdfEnergyExchange` ('edf_energy_exchange'); label: EDF Energy Exchange; language: en; collectors: energy-climate
+- `EdfClimate411` ('edf_climate411'); label: EDF Climate 411; language: en; collectors: energy-climate
+- `UcsBlog` ('ucs_blog'); label: Union of Concerned Scientists Blog; language: en; collectors: energy-climate
+- `C2es` ('c2es'); label: Center for Climate and Energy Solutions; language: en; collectors: energy-climate
+- `WriInsights` ('wri_insights'); label: WRI Insights; language: en; collectors: energy-climate
+- `MitNewsEnergy` ('mit_news_energy'); label: MIT News Energy; language: en; collectors: energy-climate
+- `ColumbiaClimateSchool` ('columbia_climate_school'); label: Columbia Climate School News; language: en; collectors: energy-climate
+- `E3g` ('e3g'); label: E3G; language: en; collectors: energy-climate
+- `LblNews` ('lbl_news'); label: Berkeley Lab News Center; language: en; collectors: energy-climate
+- `ArenaAu` ('arena_au'); label: ARENA; language: en; collectors: energy-climate
+- `EcoBusiness` ('eco_business'); label: Eco-Business; language: en; collectors: energy-climate
+- `EtEnergyworld` ('et_energyworld'); label: ET EnergyWorld; language: en; collectors: energy-climate
+- `BalkanGreenEnergyNews` ('balkan_green_energy_news'); label: Balkan Green Energy News; language: en; collectors: energy-climate
+- `Reneweconomy` ('reneweconomy'); label: RenewEconomy; language: en; collectors: energy-climate
+- `TheEnergyst` ('the_energyst'); label: The Energyst; language: en; collectors: energy-climate
+- `EnergyLiveNews` ('energy_live_news'); label: Energy Live News; language: en; collectors: energy-climate
+- `CleanEnergyWire` ('clean_energy_wire'); label: Clean Energy Wire; language: en; collectors: energy-climate
+- `Ecogeneration` ('ecogeneration'); label: EcoGeneration; language: en; collectors: energy-climate
+- `PvMagazineIndia` ('pv_magazine_india'); label: pv magazine India; language: en; collectors: energy-climate
+- `PvMagazineAustralia` ('pv_magazine_australia'); label: pv magazine Australia; language: en; collectors: energy-climate
+- `CleanEnergyCanada` ('clean_energy_canada'); label: Clean Energy Canada; language: en; collectors: energy-climate
+- `Narwhal` ('narwhal'); label: The Narwhal; language: en; collectors: energy-climate
+- `AfricanEnergyChamber` ('african_energy_chamber'); label: African Energy Chamber; language: en; collectors: energy-climate
+- `EnergyTrackerAsia` ('energy_tracker_asia'); label: Energy Tracker Asia; language: en; collectors: energy-climate
+- `AllafricaEnergy` ('allafrica_energy'); label: AllAfrica Energy; language: en; collectors: energy-climate
+- `Agbi` ('agbi'); label: AGBI; language: en; collectors: energy-climate
+- `CrunchbaseNews` ('crunchbase_news'); label: Crunchbase News; language: en; collectors: startups-vc
+- `Techfundingnews` ('techfundingnews'); label: Tech Funding News; language: en; collectors: startups-vc
+- `Pulse2` ('pulse2'); label: Pulse 2.0; language: en; collectors: startups-vc
+- `Techstartups` ('techstartups'); label: Tech Startups; language: en; collectors: startups-vc
+- `StartuphubAi` ('startuphub_ai'); label: StartupHub.ai; language: en; collectors: startups-vc
+- `Thesaasnews` ('thesaasnews'); label: The SaaS News; language: en; collectors: startups-vc
+- `PrivateEquityWire` ('private_equity_wire'); label: Private Equity Wire; language: en; collectors: startups-vc
+- `PeProfessional` ('pe_professional'); label: PE Professional; language: en; collectors: startups-vc
+- `GrowthBusiness` ('growth_business'); label: Growth Business; language: en; collectors: startups-vc
+- `UsvWriting` ('usv_writing'); label: Union Square Ventures; language: en; collectors: startups-vc
+- `VcCafe` ('vc_cafe'); label: VC Cafe; language: en; collectors: startups-vc
+- `Tomtunguz` ('tomtunguz'); label: Tomasz Tunguz; language: en; collectors: startups-vc
+- `NotBoring` ('not_boring'); label: Not Boring; language: en; collectors: startups-vc
+- `TheGeneralist` ('the_generalist'); label: The Generalist; language: en; collectors: startups-vc
+- `GlobalVenturing` ('global_venturing'); label: Global Venturing; language: en; collectors: startups-vc
+- `TheVcCorner` ('the_vc_corner'); label: The VC Corner; language: en; collectors: startups-vc
+- `Newcomer` ('newcomer'); label: Newcomer; language: en; collectors: startups-vc
+- `Impactalpha` ('impactalpha'); label: ImpactAlpha; language: en; collectors: startups-vc
+- `SteveBlank` ('steve_blank'); label: Steve Blank; language: en; collectors: startups-vc
+- `LennysNewsletter` ('lennys_newsletter'); label: Lenny's Newsletter; language: en; collectors: startups-vc
+- `GustBlog` ('gust_blog'); label: Gust; language: en; collectors: startups-vc
+- `AgfunderNews` ('agfunder_news'); label: AgFunder News; language: en; collectors: startups-vc
+- `MedcityNews` ('medcity_news'); label: MedCity News; language: en; collectors: startups-vc, biopharma
+- `HitConsultant` ('hit_consultant'); label: HIT Consultant; language: en; collectors: startups-vc, biopharma
+- `BiopharmaDive` ('biopharma_dive'); label: BioPharma Dive; language: en; collectors: startups-vc, biopharma
+- `Finovate` ('finovate'); label: Finovate; language: en; collectors: startups-vc
+- `FinextraStartups` ('finextra_startups'); label: Finextra Startups; language: en; collectors: startups-vc
+- `FintechTimes` ('fintech_times'); label: The Fintech Times; language: en; collectors: startups-vc
+- `FintechGlobal` ('fintech_global'); label: FinTech Global; language: en; collectors: startups-vc
+- `FintechnewsSg` ('fintechnews_sg'); label: Fintech News Singapore; language: en; collectors: startups-vc
+- `FintechnewsHk` ('fintechnews_hk'); label: Fintech News Hong Kong; language: en; collectors: startups-vc
+- `FintechnewsAe` ('fintechnews_ae'); label: Fintech News UAE; language: en; collectors: startups-vc
+- `FintechnewsCh` ('fintechnews_ch'); label: Fintech News Switzerland; language: en; collectors: startups-vc
+- `CrowdfundInsider` ('crowdfund_insider'); label: Crowdfund Insider; language: en; collectors: startups-vc
+- `InsurtechInsights` ('insurtech_insights'); label: Insurtech Insights; language: en; collectors: startups-vc, insurance
+- `ProptechConnect` ('proptech_connect'); label: PropTech Connect; language: en; collectors: startups-vc
+- `TheBlock` ('the_block'); label: The Block; language: en; collectors: startups-vc
+- `FintechTakes` ('fintech_takes'); label: Fintech Takes; language: en; collectors: startups-vc
+- `NetInterest` ('net_interest'); label: Net Interest; language: en; collectors: startups-vc
+- `QuantumInsider` ('quantum_insider'); label: The Quantum Insider; language: en; collectors: startups-vc
+- `TheRobotReport` ('the_robot_report'); label: The Robot Report; language: en; collectors: startups-vc
+- `Labiotech` ('labiotech'); label: Labiotech; language: en; collectors: startups-vc, biopharma
+- `Nanalyze` ('nanalyze'); label: Nanalyze; language: en; collectors: startups-vc
+- `Sifted` ('sifted'); label: Sifted; language: en; collectors: startups-vc
+- `MaddynessUk` ('maddyness_uk'); label: Maddyness UK; language: en; collectors: startups-vc
+- `BusinessCloud` ('business_cloud'); label: BusinessCloud; language: en; collectors: startups-vc
+- `TrendingTopicsEu` ('trending_topics_eu'); label: Trending Topics; language: en; collectors: startups-vc
+- `IrishTechNews` ('irish_tech_news'); label: Irish Tech News; language: en; collectors: startups-vc
+- `UktechNews` ('uktech_news'); label: UKTN; language: en; collectors: startups-vc
+- `Siliconrepublic` ('siliconrepublic'); label: Silicon Republic; language: en; collectors: startups-vc
+- `EuStartups` ('eu_startups'); label: EU-Startups; language: en; collectors: startups-vc
+- `StartupWiseGuys` ('startup_wise_guys'); label: Startup Wise Guys; language: en; collectors: startups-vc
+- `EstonianWorld` ('estonian_world'); label: Estonian World; language: en; collectors: startups-vc
+- `Alleywatch` ('alleywatch'); label: AlleyWatch; language: en; collectors: startups-vc
+- `DallasInnovates` ('dallas_innovates'); label: Dallas Innovates; language: en; collectors: startups-vc
+- `Contxto` ('contxto'); label: Contxto; language: en; collectors: startups-vc
+- `Latamlist` ('latamlist'); label: LatAm List; language: en; collectors: startups-vc
+- `Betakit` ('betakit'); label: BetaKit; language: en; collectors: startups-vc
+- `Techcouver` ('techcouver'); label: Techcouver; language: en; collectors: startups-vc
+- `Startuptalky` ('startuptalky'); label: StartupTalky; language: en; collectors: startups-vc
+- `TechCollectiveSea` ('tech_collective_sea'); label: Tech Collective; language: en; collectors: startups-vc
+- `StartupDaily` ('startup_daily'); label: Startup Daily; language: en; collectors: startups-vc
+- `FintechnewsMy` ('fintechnews_my'); label: Fintech News Malaysia; language: en; collectors: startups-vc
+- `FintechnewsPh` ('fintechnews_ph'); label: Fintech News Philippines; language: en; collectors: startups-vc
+- `FintechnewsId` ('fintechnews_id'); label: Fintech News Indonesia; language: en; collectors: startups-vc
+- `FintechnewsAu` ('fintechnews_au'); label: Fintech News Australia; language: en; collectors: startups-vc
+- `TechBuzzChina` ('tech_buzz_china'); label: Tech Buzz China; language: en; collectors: startups-vc
+- `Wamda` ('wamda'); label: Wamda; language: en; collectors: startups-vc
+- `DisruptAfrica` ('disrupt_africa'); label: Disrupt Africa; language: en; collectors: startups-vc
+- `Techmoran` ('techmoran'); label: TechMoran; language: en; collectors: startups-vc
+- `Weetracker` ('weetracker'); label: WeeTracker; language: en; collectors: startups-vc
+- `Ventureburn` ('ventureburn'); label: Ventureburn; language: en; collectors: startups-vc
+- `Technext24` ('technext24'); label: Technext; language: en; collectors: startups-vc
+- `TechInAfrica` ('tech_in_africa'); label: Tech in Africa; language: en; collectors: startups-vc
+- `Splash247` ('splash247'); label: Splash247; language: en; collectors: supply-chain
+- `MaritimeExecutive` ('maritime_executive'); label: The Maritime Executive; language: en; collectors: supply-chain
+- `Safety4sea` ('safety4sea'); label: SAFETY4SEA; language: en; collectors: supply-chain
+- `HellenicShippingNews` ('hellenic_shipping_news'); label: Hellenic Shipping News; language: en; collectors: supply-chain
+- `ShipTechnology` ('ship_technology'); label: Ship Technology; language: en; collectors: supply-chain
+- `Marinelink` ('marinelink'); label: MarineLink; language: en; collectors: supply-chain
+- `SeatradeMaritime` ('seatrade_maritime'); label: Seatrade Maritime; language: en; collectors: supply-chain
+- `ShipAndBunker` ('ship_and_bunker'); label: Ship & Bunker; language: en; collectors: supply-chain
+- `MaritimeProfessional` ('maritime_professional'); label: Maritime Professional; language: en; collectors: supply-chain
+- `MaritimeGateway` ('maritime_gateway'); label: Maritime Gateway; language: en; collectors: supply-chain
+- `Freightos` ('freightos'); label: Freightos Blog; language: en; collectors: supply-chain
+- `Seanews` ('seanews'); label: Sea News; language: en; collectors: supply-chain
+- `MaritimeCyprusNews` ('maritime_cyprus_news'); label: Maritime Cyprus; language: en; collectors: supply-chain
+- `ShippingTelegraph` ('shipping_telegraph'); label: Shipping Telegraph; language: en; collectors: supply-chain
+- `TheLoadstar` ('the_loadstar'); label: The Loadstar; language: en; collectors: supply-chain
+- `Freightwaves` ('freightwaves'); label: FreightWaves; language: en; collectors: supply-chain
+- `DcVelocity` ('dc_velocity'); label: DC Velocity; language: en; collectors: supply-chain
+- `TransportTopics` ('transport_topics'); label: Transport Topics; language: en; collectors: supply-chain
+- `Freightcaviar` ('freightcaviar'); label: FreightCaviar; language: en; collectors: supply-chain
+- `LogisticsManager` ('logistics_manager'); label: Logistics Manager; language: en; collectors: supply-chain
+- `MotorTransport` ('motor_transport'); label: Motor Transport; language: en; collectors: supply-chain
+- `TruckingDive` ('trucking_dive'); label: Trucking Dive; language: en; collectors: supply-chain
+- `Landline` ('landline'); label: Land Line; language: en; collectors: supply-chain
+- `Fleetowner` ('fleetowner'); label: FleetOwner; language: en; collectors: supply-chain
+- `LogisticsViewpoints` ('logistics_viewpoints'); label: Logistics Viewpoints; language: en; collectors: supply-chain
+- `AirCargoWeek` ('air_cargo_week'); label: Air Cargo Week; language: en; collectors: supply-chain
+- `PayloadAsia` ('payload_asia'); label: Payload Asia; language: en; collectors: supply-chain
+- `StatTimes` ('stat_times'); label: STAT Times; language: en; collectors: supply-chain
+- `SupplyChainDive` ('supply_chain_dive'); label: Supply Chain Dive; language: en; collectors: supply-chain
+- `SupplyChainBrain` ('supply_chain_brain'); label: SupplyChainBrain; language: en; collectors: supply-chain
+- `Scmr` ('scmr'); label: Supply Chain Management Review; language: en; collectors: supply-chain
+- `MhlNews` ('mhl_news'); label: Modern Materials Handling; language: en; collectors: supply-chain
+- `ManufacturingDive` ('manufacturing_dive'); label: Manufacturing Dive; language: en; collectors: supply-chain
+- `SupplyChainQuarterly` ('supply_chain_quarterly'); label: Supply Chain Quarterly; language: en; collectors: supply-chain
+- `RecyclingToday` ('recycling_today'); label: Recycling Today; language: en; collectors: supply-chain
+- `FoodLogistics` ('food_logistics'); label: Food Logistics; language: en; collectors: supply-chain
+- `ParcelAndPostal` ('parcel_and_postal'); label: Post & Parcel; language: en; collectors: supply-chain
+- `ParcelTech` ('parcel_tech'); label: Parcel and Postal Technology International; language: en; collectors: supply-chain
+- `ModernRetail` ('modern_retail'); label: Modern Retail; language: en; collectors: supply-chain, marketing
+- `RetailDive` ('retail_dive'); label: Retail Dive; language: en; collectors: supply-chain
+- `LogisticsBusiness` ('logistics_business'); label: Logistics Business; language: en; collectors: supply-chain
+- `Biospace` ('biospace'); label: BioSpace; language: en; collectors: biopharma
+- `Pharmaphorum` ('pharmaphorum'); label: pharmaphorum; language: en; collectors: biopharma
+- `PharmaceuticalTechnology` ('pharmaceutical_technology'); label: Pharmaceutical Technology; language: en; collectors: biopharma
+- `PharmaBusinessReview` ('pharma_business_review'); label: Pharmaceutical Business Review; language: en; collectors: biopharma
+- `PharmaVoice` ('pharma_voice'); label: PharmaVoice; language: en; collectors: biopharma
+- `PharmaExec` ('pharma_exec'); label: Pharmaceutical Executive; language: en; collectors: biopharma
+- `Geneng` ('geneng'); label: GEN; language: en; collectors: biopharma
+- `DrugDiscoveryTrends` ('drug_discovery_trends'); label: Drug Discovery Trends; language: en; collectors: biopharma
+- `ClinicalTrialsArena` ('clinical_trials_arena'); label: Clinical Trials Arena; language: en; collectors: biopharma
+- `AppliedClinicalTrials` ('applied_clinical_trials'); label: Applied Clinical Trials; language: en; collectors: biopharma
+- `BiopharmInternational` ('biopharm_international'); label: BioPharm International; language: en; collectors: biopharma
+- `PharmaTech` ('pharma_tech'); label: Pharmaceutical Technology (PharmTech); language: en; collectors: biopharma
+- `ContractPharma` ('contract_pharma'); label: Contract Pharma; language: en; collectors: biopharma
+- `Onclive` ('onclive'); label: OncLive; language: en; collectors: biopharma
+- `TargetedOnc` ('targeted_onc'); label: Targeted Oncology; language: en; collectors: biopharma
+- `Cgtlive` ('cgtlive'); label: Cell & Gene Live; language: en; collectors: biopharma
+- `PharmacyTimes` ('pharmacy_times'); label: Pharmacy Times; language: en; collectors: biopharma
+- `Healio` ('healio'); label: Healio; language: en; collectors: biopharma
+- `HealthcareDive` ('healthcare_dive'); label: Healthcare Dive; language: en; collectors: biopharma
+- `KffHealthNews` ('kff_health_news'); label: KFF Health News; language: en; collectors: biopharma
+- `MedicalEconomics` ('medical_economics'); label: Medical Economics; language: en; collectors: biopharma
+- `HealthpolicyWatch` ('healthpolicy_watch'); label: Health Policy Watch; language: en; collectors: biopharma
+- `Kff` ('kff'); label: KFF; language: en; collectors: biopharma
+- `ManagedHealthcareExecutive` ('managed_healthcare_executive'); label: Managed Healthcare Executive; language: en; collectors: biopharma
+- `HealthcareInnovation` ('healthcare_innovation'); label: Healthcare Innovation; language: en; collectors: biopharma
+- `Healthexec` ('healthexec'); label: Health Exec; language: en; collectors: biopharma
+- `HealthcareBusinessTech` ('healthcare_business_tech'); label: Healthcare Business Today; language: en; collectors: biopharma
+- `MedtechDive` ('medtech_dive'); label: MedTech Dive; language: en; collectors: biopharma
+- `MedicalDeviceNetwork` ('medical_device_network'); label: Medical Device Network; language: en; collectors: biopharma
+- `Mddi` ('mddi'); label: MD+DI; language: en; collectors: biopharma
+- `CardiovascularBusiness` ('cardiovascular_business'); label: Cardiovascular Business; language: en; collectors: biopharma
+- `RadiologyBusiness` ('radiology_business'); label: Radiology Business; language: en; collectors: biopharma
+- `FdaPress` ('fda_press'); label: FDA Press Releases; language: en; collectors: biopharma
+- `WhoNews` ('who_news'); label: World Health Organization; language: en; collectors: biopharma
+- `ExpressPharma` ('express_pharma'); label: Express Pharma; language: en; collectors: biopharma
+- `MedicalDialogues` ('medical_dialogues'); label: Medical Dialogues; language: en; collectors: biopharma
+- `EtHealthworld` ('et_healthworld'); label: ETHealthworld; language: en; collectors: biopharma
+- `InsuranceJournal` ('insurance_journal'); label: Insurance Journal; language: en; collectors: insurance
+- `CarrierManagement` ('carrier_management'); label: Carrier Management; language: en; collectors: insurance
+- `InsuranceBusinessUs` ('insurance_business_us'); label: Insurance Business America; language: en; collectors: insurance
+- `InsuranceBusinessUk` ('insurance_business_uk'); label: Insurance Business UK; language: en; collectors: insurance
+- `InsuranceThoughtLeadership` ('insurance_thought_leadership'); label: Insurance Thought Leadership; language: en; collectors: insurance
+- `ClaimsJournal` ('claims_journal'); label: Claims Journal; language: en; collectors: insurance
+- `RiskAndInsurance` ('risk_and_insurance'); label: Risk & Insurance; language: en; collectors: insurance
+- `IbReinsurance` ('ib_reinsurance'); label: Insurance Business Reinsurance; language: en; collectors: insurance
+- `LifeInsuranceIntl` ('life_insurance_intl'); label: Life Insurance International; language: en; collectors: insurance
+- `InsuranceAsia` ('insurance_asia'); label: Insurance Asia News; language: en; collectors: insurance
+- `InsuranceNewsAu` ('insurance_news_au'); label: Insurance News Australia; language: en; collectors: insurance
+- `CoverNz` ('cover_nz'); label: Insurance Council News; language: en; collectors: insurance
+- `Digiday` ('digiday'); label: Digiday; language: en; collectors: marketing
+- `Mediapost` ('mediapost'); label: MediaPost; language: en; collectors: marketing
+- `Mumbrella` ('mumbrella'); label: Mumbrella; language: en; collectors: marketing
+- `Bandt` ('bandt'); label: B&T; language: en; collectors: marketing
+- `Exchange4media` ('exchange4media'); label: exchange4media; language: en; collectors: marketing
+- `Afaqs` ('afaqs'); label: afaqs!; language: en; collectors: marketing
+- `PressGazette` ('press_gazette'); label: Press Gazette; language: en; collectors: marketing
+- `NiemanLab` ('nieman_lab'); label: Nieman Lab; language: en; collectors: marketing
+- `CampaignMiddleEast` ('campaign_middle_east'); label: Campaign Middle East; language: en; collectors: marketing
+- `Stoppress` ('stoppress'); label: StopPress; language: en; collectors: marketing
+- `Lbb` ('lbb'); label: Little Black Book; language: en; collectors: marketing
+- `MarketingDive` ('marketing_dive'); label: Marketing Dive; language: en; collectors: marketing
+- `RetailTouchpoints` ('retail_touchpoints'); label: Retail TouchPoints; language: en; collectors: marketing
+- `Glossy` ('glossy'); label: Glossy; language: en; collectors: marketing
+- `Martech` ('martech'); label: MarTech; language: en; collectors: marketing
+- `Adexchanger` ('adexchanger'); label: AdExchanger; language: en; collectors: marketing
+- `Exchangewire` ('exchangewire'); label: ExchangeWire; language: en; collectors: marketing
+- `PpcLand` ('ppc_land'); label: PPC Land; language: en; collectors: marketing
+- `Cmswire` ('cmswire'); label: CMSWire; language: en; collectors: marketing
+- `MartechSeries` ('martech_series'); label: MarTech Series; language: en; collectors: marketing
+- `SearchEngineJournal` ('search_engine_journal'); label: Search Engine Journal; language: en; collectors: marketing
+- `SearchEngineRoundtable` ('search_engine_roundtable'); label: Search Engine Roundtable; language: en; collectors: marketing
+- `SocialMediaToday` ('social_media_today'); label: Social Media Today; language: en; collectors: marketing
+- `SocialMediaExaminer` ('social_media_examiner'); label: Social Media Examiner; language: en; collectors: marketing
+- `ContentMarketingInstitute` ('content_marketing_institute'); label: Content Marketing Institute; language: en; collectors: marketing
+- `Tubefilter` ('tubefilter'); label: Tubefilter; language: en; collectors: marketing
+- `PrDaily` ('pr_daily'); label: PR Daily; language: en; collectors: marketing
+- `PrMoment` ('pr_moment'); label: PR Moment; language: en; collectors: marketing
+- `SpinSucks` ('spin_sucks'); label: Spin Sucks; language: en; collectors: marketing
+- `Sportico` ('sportico'); label: Sportico; language: en; collectors: sports-business
+- `FrontOfficeSports` ('front_office_sports'); label: Front Office Sports; language: en; collectors: sports-business
+- `Sportspro` ('sportspro'); label: SportsPro; language: en; collectors: sports-business
+- `Boardroom` ('boardroom'); label: Boardroom; language: en; collectors: sports-business
+- `LegalSportsReport` ('legal_sports_report'); label: Legal Sports Report; language: en; collectors: sports-business
+- `SportsMediaWatch` ('sports_media_watch'); label: Sports Media Watch; language: en; collectors: sports-business
+- `AwfulAnnouncing` ('awful_announcing'); label: Awful Announcing; language: en; collectors: sports-business
+- `SportsVideoGroup` ('sports_video_group'); label: Sports Video Group; language: en; collectors: sports-business
+- `InsideWorldFootball` ('inside_world_football'); label: Inside World Football; language: en; collectors: sports-business
+- `SwissRamble` ('swiss_ramble'); label: Swiss Ramble; language: en; collectors: sports-business
+- `SportIndustryGroup` ('sport_industry_group'); label: Sport Industry Group; language: en; collectors: sports-business
+- `LawInSport` ('law_in_sport'); label: Law In Sport; language: en; collectors: sports-business
+- `EsportsInsider` ('esports_insider'); label: Esports Insider; language: en; collectors: sports-business
+- `EsportsAdvocate` ('esports_advocate'); label: The Esports Advocate; language: en; collectors: sports-business
+- `InvenGlobal` ('inven_global'); label: Inven Global; language: en; collectors: sports-business
+- `EsportsNet` ('esports_net'); label: Esports.net; language: en; collectors: sports-business
+<!-- llm:end sources -->
