@@ -71,6 +71,7 @@ final class SourceLanguages
         'marketing' => SourceGroup::English,
         'sports-business' => SourceGroup::English,
         'cybersecurity' => SourceGroup::English,
+        'us-gaming' => SourceGroup::English,
     ];
 
     /** @var array<string, SourceGroup> */

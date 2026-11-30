@@ -546,7 +546,7 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `GamesindustryBiz` ('gamesindustry_biz'); label: GamesIndustry.biz; language: en; collectors: uk-tech
 - `Eurogamer` ('eurogamer'); label: Eurogamer; language: en; collectors: uk-tech
 - `PocketgamerBiz` ('pocketgamer_biz'); label: PocketGamer.biz; language: en; collectors: uk-tech
-- `PcGamer` ('pc_gamer'); label: PC Gamer; language: en; collectors: uk-tech
+- `PcGamer` ('pc_gamer'); label: PC Gamer; language: en; collectors: uk-tech, us-gaming
 - `Cybernews` ('cybernews'); label: Cybernews; language: en; collectors: uk-tech
 - `InfosecurityMagazine` ('infosecurity_magazine'); label: Infosecurity Magazine; language: en; collectors: uk-tech, cybersecurity
 - `SecurityJournalUk` ('security_journal_uk'); label: Security Journal UK; language: en; collectors: uk-tech
@@ -1075,4 +1075,12 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `HelpNetSecurity` ('help_net_security'); label: Help Net Security; language: en; collectors: cybersecurity
 - `SansIsc` ('sans_isc'); label: SANS Internet Storm Center; language: en; collectors: cybersecurity
 - `CisaAdvisories` ('cisa_advisories'); label: CISA Advisories; language: en; collectors: cybersecurity
+- `Kotaku` ('kotaku'); label: Kotaku; language: en; collectors: us-gaming
+- `Gamesradar` ('gamesradar'); label: GamesRadar+; language: en; collectors: us-gaming
+- `Vgc` ('vgc'); label: VGC; language: en; collectors: us-gaming
+- `PocketGamer` ('pocket_gamer'); label: Pocket Gamer; language: en; collectors: us-gaming
+- `Siliconera` ('siliconera'); label: Siliconera; language: en; collectors: us-gaming
+- `NintendoLife` ('nintendo_life'); label: Nintendo Life; language: en; collectors: us-gaming
+- `XboxWire` ('xbox_wire'); label: Xbox Wire; language: en; collectors: us-gaming
+- `PlaystationBlog` ('playstation_blog'); label: PlayStation Blog; language: en; collectors: us-gaming
 <!-- llm:end sources -->

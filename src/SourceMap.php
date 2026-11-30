@@ -1288,6 +1288,17 @@ final class SourceMap
             'krebs_on_security',
             'cisa_advisories',
         ],
+        'us-gaming' => [
+            'kotaku',
+            'pc_gamer',
+            'gamesradar',
+            'vgc',
+            'pocket_gamer',
+            'siliconera',
+            'nintendo_life',
+            'xbox_wire',
+            'playstation_blog',
+        ],
     ];
 
     /** @var array<string, string> */
@@ -2398,5 +2409,13 @@ final class SourceMap
         'help_net_security' => 'Help Net Security',
         'sans_isc' => 'SANS Internet Storm Center',
         'cisa_advisories' => 'CISA Advisories',
+        'kotaku' => 'Kotaku',
+        'gamesradar' => 'GamesRadar+',
+        'vgc' => 'VGC',
+        'pocket_gamer' => 'Pocket Gamer',
+        'siliconera' => 'Siliconera',
+        'nintendo_life' => 'Nintendo Life',
+        'xbox_wire' => 'Xbox Wire',
+        'playstation_blog' => 'PlayStation Blog',
     ];
 }

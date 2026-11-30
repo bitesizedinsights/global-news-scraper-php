@@ -11,12 +11,12 @@ use GlobalNewsScraper\Exception\RateLimitException;
 use GlobalNewsScraper\Source;
 use GlobalNewsScraper\SourceGroup;
 
-test('there are 48 collectors with unique keys and actor IDs', function () {
+test('there are 49 collectors with unique keys and actor IDs', function () {
     $cases = Collector::cases();
 
-    expect($cases)->toHaveCount(48)
-        ->and(array_unique(array_map(fn (Collector $c) => $c->value, $cases)))->toHaveCount(48)
-        ->and(array_unique(array_map(fn (Collector $c) => $c->actorId(), $cases)))->toHaveCount(48);
+    expect($cases)->toHaveCount(49)
+        ->and(array_unique(array_map(fn (Collector $c) => $c->value, $cases)))->toHaveCount(49)
+        ->and(array_unique(array_map(fn (Collector $c) => $c->actorId(), $cases)))->toHaveCount(49);
 });
 
 test('collector maps to its Apify actor', function () {
@@ -46,6 +46,7 @@ test('topic collectors map to their Apify actors and offer English sources', fun
     'marketing' => [Collector::Marketing, 'adtech-martech-news-scraper', Source::Digiday],
     'sports-business' => [Collector::SportsBusiness, 'sports-business-news-scraper', Source::Sportico],
     'cybersecurity' => [Collector::Cybersecurity, 'infosec-news-scraper', Source::CisaAdvisories],
+    'us-gaming' => [Collector::UsGaming, 'gaming-news-scraper', Source::Kotaku],
 ]);
 
 test('regional collectors are flagged', function () {

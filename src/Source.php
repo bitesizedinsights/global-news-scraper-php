@@ -1120,6 +1120,14 @@ enum Source: string
     case HelpNetSecurity = 'help_net_security';
     case SansIsc = 'sans_isc';
     case CisaAdvisories = 'cisa_advisories';
+    case Kotaku = 'kotaku';
+    case Gamesradar = 'gamesradar';
+    case Vgc = 'vgc';
+    case PocketGamer = 'pocket_gamer';
+    case Siliconera = 'siliconera';
+    case NintendoLife = 'nintendo_life';
+    case XboxWire = 'xbox_wire';
+    case PlaystationBlog = 'playstation_blog';
 
     /**
      * Display name of the outlet.

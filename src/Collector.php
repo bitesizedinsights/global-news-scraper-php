@@ -66,6 +66,7 @@ enum Collector: string
     case Marketing = 'marketing';
     case SportsBusiness = 'sports-business';
     case Cybersecurity = 'cybersecurity';
+    case UsGaming = 'us-gaming';
 
     /**
      * Public Apify Actor ID (`username/name`).
@@ -126,6 +127,7 @@ enum Collector: string
             self::Marketing => 'adtech-martech-news-scraper',
             self::SportsBusiness => 'sports-business-news-scraper',
             self::Cybersecurity => 'infosec-news-scraper',
+            self::UsGaming => 'gaming-news-scraper',
         };
     }
 
