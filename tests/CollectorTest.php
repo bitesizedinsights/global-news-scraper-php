@@ -11,12 +11,12 @@ use GlobalNewsScraper\Exception\RateLimitException;
 use GlobalNewsScraper\Source;
 use GlobalNewsScraper\SourceGroup;
 
-test('there are 49 collectors with unique keys and actor IDs', function () {
+test('there are 54 collectors with unique keys and actor IDs', function () {
     $cases = Collector::cases();
 
-    expect($cases)->toHaveCount(49)
-        ->and(array_unique(array_map(fn (Collector $c) => $c->value, $cases)))->toHaveCount(49)
-        ->and(array_unique(array_map(fn (Collector $c) => $c->actorId(), $cases)))->toHaveCount(49);
+    expect($cases)->toHaveCount(54)
+        ->and(array_unique(array_map(fn (Collector $c) => $c->value, $cases)))->toHaveCount(54)
+        ->and(array_unique(array_map(fn (Collector $c) => $c->actorId(), $cases)))->toHaveCount(54);
 });
 
 test('collector maps to its Apify actor', function () {

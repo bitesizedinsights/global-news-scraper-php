@@ -57,12 +57,12 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `ElComercioEc` ('el_comercio_ec'); label: El Comercio (Ecuador); language: es; collectors: latam
 - `LaNacionCr` ('la_nacion_cr'); label: La Nación (Costa Rica); language: es; collectors: latam
 - `TvnPanama` ('tvn_panama'); label: TVN Panamá; language: es; collectors: latam
-- `PrensaLibre` ('prensa_libre'); label: Prensa Libre; language: es; collectors: latam
+- `PrensaLibre` ('prensa_libre'); label: Prensa Libre; language: es; collectors: latam, gt
 - `ElDiarioDeHoy` ('el_diario_de_hoy'); label: El Diario de Hoy; language: es; collectors: latam
 - `ElNuevoDia` ('el_nuevo_dia'); label: El Nuevo Día; language: es; collectors: latam
 - `ElNacionalDo` ('el_nacional_do'); label: El Nacional (RD); language: es; collectors: latam
 - `Granma` ('granma'); label: Granma; language: es; collectors: latam
-- `AbcColor` ('abc_color'); label: ABC Color; language: es; collectors: latam
+- `AbcColor` ('abc_color'); label: ABC Color; language: es; collectors: latam, py
 - `LosTiempos` ('los_tiempos'); label: Los Tiempos; language: es; collectors: latam
 - `ElDeber` ('el_deber'); label: El Deber; language: es; collectors: latam
 - `FolhaDeSaoPaulo` ('folha_de_sao_paulo'); label: Folha de S.Paulo; language: pt; collectors: latam
@@ -428,6 +428,10 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `CorriereDelTicino` ('corriere_del_ticino'); label: Corriere del Ticino; language: it; collectors: ch
 - `Ticinonews` ('ticinonews'); label: Ticinonews; language: it; collectors: ch
 - `LaRegione` ('la_regione'); label: laRegione; language: it; collectors: ch
+- `RepublicaGt` ('republica_gt'); label: República; language: es; collectors: gt
+- `PrensaComunitaria` ('prensa_comunitaria'); label: Prensa Comunitaria; language: es; collectors: gt
+- `GuatemalaCom` ('guatemala_com'); label: Guatemala.com; language: es; collectors: gt
+- `EmisorasUnidas` ('emisoras_unidas'); label: Emisoras Unidas; language: es; collectors: gt
 - `Ynet` ('ynet'); label: Ynet; language: he; collectors: il
 - `Walla` ('walla'); label: Walla; language: he; collectors: il
 - `HaaretzHe` ('haaretz_he'); label: Haaretz (Hebrew); language: he; collectors: il
@@ -469,6 +473,10 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `DailyNk` ('daily_nk'); label: Daily NK; language: en; collectors: kr-en
 - `BusinessKorea` ('business_korea'); label: Business Korea; language: en; collectors: kr-en
 - `KoreaItTimes` ('korea_it_times'); label: Korea IT Times; language: en; collectors: kr-en
+- `BotanTimes` ('botan_times'); label: Botan Times; language: kmr; collectors: kurdish
+- `ZazakiNews` ('zazaki_news'); label: Zazakî News (Zazaki); language: zza; collectors: kurdish
+- `VoaKurdishSorani` ('voa_kurdish_sorani'); label: VOA Kurdish (Sorani); language: ckb; collectors: kurdish
+- `VoaKurdishKurmanji` ('voa_kurdish_kurmanji'); label: VOA Kurdish (Kurmanji); language: kmr; collectors: kurdish
 - `NpoRadio1` ('npo_radio1'); label: NPO Radio 1; language: nl; collectors: nl
 - `Joop` ('joop'); label: Joop; language: nl; collectors: nl
 - `Quote` ('quote'); label: Quote; language: nl; collectors: nl
@@ -480,6 +488,31 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `BomboRadyoBacolod` ('bombo_radyo_bacolod'); label: Bombo Radyo Bacolod; language: hil; collectors: ph
 - `BomboRadyoLegazpi` ('bombo_radyo_legazpi'); label: Bombo Radyo Legazpi; language: bcl; collectors: ph
 - `BomboRadyoNaga` ('bombo_radyo_naga'); label: Bombo Radyo Naga; language: bcl; collectors: ph
+- `DailyPakistan` ('daily_pakistan'); label: Daily Pakistan; language: ur; collectors: pk
+- `IndependentUrdu` ('independent_urdu'); label: Independent Urdu; language: ur; collectors: pk
+- `DailyQudrat` ('daily_qudrat'); label: Daily Qudrat; language: ur; collectors: pk
+- `DailyKhabrain` ('daily_khabrain'); label: Daily Khabrain; language: ur; collectors: pk
+- `ExpressUrdu` ('express_urdu'); label: Express News Urdu; language: ur; collectors: pk
+- `Jang` ('jang'); label: Daily Jang; language: ur; collectors: pk
+- `AryNewsUrdu` ('ary_news_urdu'); label: ARY News (Urdu); language: ur; collectors: pk
+- `BbcUrdu` ('bbc_urdu'); label: BBC Urdu; language: ur; collectors: pk
+- `AppPashto` ('app_pashto'); label: APP Pashto Service; language: ps; collectors: pk
+- `BbcPashto` ('bbc_pashto'); label: BBC Pashto; language: ps; collectors: pk
+- `AwamiAwaz` ('awami_awaz'); label: Awami Awaz; language: sd; collectors: pk
+- `Dawn` ('dawn'); label: Dawn; language: en; collectors: pk-en
+- `TheNews` ('the_news'); label: The News International; language: en; collectors: pk-en
+- `ExpressTribune` ('express_tribune'); label: Express Tribune; language: en; collectors: pk-en
+- `TheNation` ('the_nation'); label: The Nation; language: en; collectors: pk-en
+- `PakObserver` ('pak_observer'); label: Pakistan Observer; language: en; collectors: pk-en
+- `BusinessRecorder` ('business_recorder'); label: Business Recorder; language: en; collectors: pk-en
+- `ProfitPakistanToday` ('profit_pakistan_today'); label: Profit by Pakistan Today; language: en; collectors: pk-en
+- `GeoNews` ('geo_news'); label: Geo News; language: en; collectors: pk-en
+- `AryNews` ('ary_news'); label: ARY News (English); language: en; collectors: pk-en
+- `SuchTv` ('such_tv'); label: Such TV; language: en; collectors: pk-en
+- `Propakistani` ('propakistani'); label: ProPakistani; language: en; collectors: pk-en
+- `UltimaHora` ('ultima_hora'); label: Última Hora; language: es; collectors: py
+- `LaNacionPy` ('la_nacion_py'); label: La Nación; language: es; collectors: py
+- `CincoDias` ('cinco_dias'); label: 5Días; language: es; collectors: py
 - `LibertyTimes` ('liberty_times'); label: 自由時報 Liberty Times; language: zh; collectors: tw
 - `CnaZh` ('cna_zh'); label: 中央社 CNA Chinese; language: zh; collectors: tw
 - `Ettoday` ('ettoday'); label: ETtoday 新聞雲; language: zh; collectors: tw

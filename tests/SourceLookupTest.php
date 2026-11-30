@@ -71,11 +71,6 @@ test('search without a usable query finds nothing', function (string $query) {
     expect(Source::search($query))->toBe([]);
 })->with(['', '   ', '.*', '[a-z]', 'no such outlet', "\xB1"]);
 
-test('sources of disabled collectors are not found', function (string $key) {
-    expect(Source::tryFrom($key))->toBeNull()
-        ->and(Source::search($key))->toBe([]);
-})->with(['republica_gt', 'prensa_comunitaria', 'botan_times']);
-
 test('the generator keeps the lookup methods', function () {
     $generator = (string) file_get_contents(__DIR__.'/../scripts/generate-sources.php');
 

@@ -245,7 +245,7 @@ if ($batch->isFinished()) {
 ## Enums
 <!-- llm:generated enums -->
 - `ArticleType`: Article ('article'), Video ('video'), Audio ('audio')
-- `Collector`: Es ('es'), Fr ('fr'), Id ('id'), JpEn ('jp-en'), Latam ('latam'), Mx ('mx'), Sea ('sea'), Uk ('uk'), Us ('us'), Arab ('arab'), TwEn ('tw-en'), Ng ('ng'), Scandinavian ('scandinavian'), Jp ('jp'), KrKo ('kr-ko'), Th ('th'), Vn ('vn'), Pl ('pl'), Tr ('tr'), It ('it'), De ('de'), Au ('au'), Br ('br'), Ca ('ca'), Ch ('ch'), IdEn ('id-en'), Il ('il'), IlEn ('il-en'), In ('in'), InEn ('in-en'), KrEn ('kr-en'), Nl ('nl'), Ph ('ph'), Tw ('tw'), InFinance ('in-finance'), UkFinance ('uk-finance'), UkTech ('uk-tech'), UsFinance ('us-finance'), UsTech ('us-tech'), Defense ('defense'), EnergyClimate ('energy-climate'), StartupsVc ('startups-vc'), SupplyChain ('supply-chain'), Biopharma ('biopharma'), Insurance ('insurance'), Marketing ('marketing'), SportsBusiness ('sports-business'), Cybersecurity ('cybersecurity'), UsGaming ('us-gaming')
+- `Collector`: Es ('es'), Fr ('fr'), Id ('id'), JpEn ('jp-en'), Latam ('latam'), Mx ('mx'), Sea ('sea'), Uk ('uk'), Us ('us'), Arab ('arab'), TwEn ('tw-en'), Ng ('ng'), Scandinavian ('scandinavian'), Jp ('jp'), KrKo ('kr-ko'), Th ('th'), Vn ('vn'), Pl ('pl'), Tr ('tr'), It ('it'), De ('de'), Au ('au'), Br ('br'), Ca ('ca'), Ch ('ch'), Gt ('gt'), IdEn ('id-en'), Il ('il'), IlEn ('il-en'), In ('in'), InEn ('in-en'), KrEn ('kr-en'), Kurdish ('kurdish'), Nl ('nl'), Ph ('ph'), Pk ('pk'), PkEn ('pk-en'), Py ('py'), Tw ('tw'), InFinance ('in-finance'), UkFinance ('uk-finance'), UkTech ('uk-tech'), UsFinance ('us-finance'), UsTech ('us-tech'), Defense ('defense'), EnergyClimate ('energy-climate'), StartupsVc ('startups-vc'), SupplyChain ('supply-chain'), Biopharma ('biopharma'), Insurance ('insurance'), Marketing ('marketing'), SportsBusiness ('sports-business'), Cybersecurity ('cybersecurity'), UsGaming ('us-gaming')
   - `actorId(): string` - Public Apify Actor ID (`username/name`).
   - `sources(): list<Source>` - Sources this collector offers.
   - `actorName(): string` - Name of the collector in the source repository, e.g. `news-collector-us`.
@@ -256,13 +256,13 @@ if ($batch->isFinished()) {
 - `RunStatus`: Ready ('READY'), Running ('RUNNING'), Succeeded ('SUCCEEDED'), Failed ('FAILED'), Aborting ('ABORTING'), Aborted ('ABORTED'), TimingOut ('TIMING-OUT'), TimedOut ('TIMED-OUT')
   - Methods: `isFinished(): bool`
   - `isFailure(): bool` - Finished without results: failed, aborted or timed out.
-- `Source`: 1078 cases, all listed in llm-sources.txt
+- `Source`: 1111 cases, all listed in llm-sources.txt
   - `label(): string` - Display name of the outlet.
   - `static fromLabel(string $label): ?Source` - The source with this display name (`label()`), ignoring case and surplus spaces. Null when there is none, or when several sources have the name (e.g. `The Guardian`); an exact spelling wins over other case variants. Accents count: `Excelsior` does not find `Excélsior`.
   - `static search(string $query): list<self>` - All sources whose display name or key contains the text, ignoring case: those named exactly like it first, the rest in the order of the cases. Empty for a blank query.
   - `collectors(): list<Collector>` - Collectors that offer this source.
   - `language(): SourceGroup` - The language of the outlet as a source group, e.g. `SourceGroup::Spanish`.
-- `SourceGroup`: All ('all'), English ('en'), Spanish ('es'), French ('fr'), Portuguese ('pt'), Indonesian ('id'), Arabic ('ar'), Danish ('da'), Norwegian ('no'), Swedish ('sv'), Japanese ('ja'), Korean ('ko'), Thai ('th'), Vietnamese ('vi'), Polish ('pl'), Turkish ('tr'), Italian ('it'), German ('de'), Dutch ('nl'), Hebrew ('he'), Hindi ('hi'), Chinese ('zh'), Tagalog ('tl'), Ilocano ('ilo'), Hiligaynon ('hil'), Bikol ('bcl')
+- `SourceGroup`: All ('all'), English ('en'), Spanish ('es'), French ('fr'), Portuguese ('pt'), Indonesian ('id'), Arabic ('ar'), Danish ('da'), Norwegian ('no'), Swedish ('sv'), Japanese ('ja'), Korean ('ko'), Thai ('th'), Vietnamese ('vi'), Polish ('pl'), Turkish ('tr'), Italian ('it'), German ('de'), Dutch ('nl'), Hebrew ('he'), Hindi ('hi'), Chinese ('zh'), Urdu ('ur'), Pashto ('ps'), Sindhi ('sd'), Tagalog ('tl'), Ilocano ('ilo'), Hiligaynon ('hil'), Bikol ('bcl'), Kurmanji ('kmr'), Sorani ('ckb'), Zazaki ('zza')
   - `label(): string` - Display name, e.g. `Spanish`.
   - `sources(): list<Source>` - The sources in this group, in `Source` order.
 <!-- llm:end enums -->
