@@ -15,7 +15,7 @@ $client = (new Client)->setApifyKey($apiToken);
 $result = $client->scrape(
     sources: [Source::WashingtonPost, Source::BbcNews],
     startDate: new DateTimeImmutable('-7 days'),
-    endDate: date('Y-m-d'),
+    endDate: date('Y-m-d', strtotime('+1 day')), // the end is 00:00:00 of that day, so this includes today
 );
 
 foreach ($result->entries->sortByDesc('datePublish') as $article) {

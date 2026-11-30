@@ -11,7 +11,7 @@ $apiToken = getenv('APIFY_API_TOKEN') ?: getenv('APIFY_TOKEN') ?: 'your_apify_ap
 
 $client = (new Client)->setApifyKey($apiToken);
 
-// Only articles whose title, text or URL contain the keyword
+// Only articles with the keyword in the title, text, description or URL; with several words, any of them is enough
 $result = $client->scrape(
     sources: [Source::WashingtonPost, Source::TheGuardian, Source::Rappler],
     searchQuery: 'semiconductor',

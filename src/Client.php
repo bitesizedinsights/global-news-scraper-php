@@ -106,12 +106,14 @@ final class Client
      * duplicates removed. Big selections start many billed collector runs: check `plan()` and set `limit` first.
      *
      * @param  array<mixed>|Collection<array-key, mixed>|Source|SourceGroup|Collector  $sources  Sources to scrape.
-     * @param  string|null  $searchQuery  Keep only articles whose title, text or URL contain this keyword
-     *                                    (1 to 100 characters). Filtering may process more articles than it returns.
+     * @param  string|null  $searchQuery  Keep only articles with any word of this query in the title, text,
+     *                                    description or URL, ignoring case (1 to 100 characters). Filtering may
+     *                                    process more articles than it returns.
      * @param  DateTimeInterface|string|null  $startDate  Only articles published on or after this day
      *                                                    (`YYYY-MM-DD` or a date object, not in the future).
-     * @param  DateTimeInterface|string|null  $endDate  Only articles published on or before this day
-     *                                                  (`YYYY-MM-DD` or a date object, not older than 5 years).
+     * @param  DateTimeInterface|string|null  $endDate  Only articles published up to 00:00:00 of this day: pass
+     *                                                  the following day to include a whole day (`YYYY-MM-DD` or
+     *                                                  a date object, not older than 5 years).
      * @param  int|null  $limit  Maximum articles per collector run, 0 to 10000 (0 = unlimited). Null keeps the Actor
      *                           default of 100. The limit applies to each run, not to the merged result, and the
      *                           Actors may process more articles than they return when other filters are set.

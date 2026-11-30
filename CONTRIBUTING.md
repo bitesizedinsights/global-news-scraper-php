@@ -18,6 +18,8 @@ php scripts/generate-sources.php /path/to/apify-news-scraper
 composer cs:fix
 ```
 
+The package must match the published Actors. The source repository can be ahead of them: check the input schemas of the latest Actor builds on Apify before you commit new or removed sources, and only map public Actors.
+
 ## Live test
 
 `tests/LiveTest.php` runs the real Actors (two collectors, one article each, a fraction of a cent). It is skipped unless `APIFY_LIVE_TEST=1` and a token in `APIFY_API_TOKEN` or `APIFY_TOKEN` are set:
