@@ -1023,7 +1023,6 @@ enum Source: string
     case Biospace = 'biospace';
     case Pharmaphorum = 'pharmaphorum';
     case PharmaceuticalTechnology = 'pharmaceutical_technology';
-    case PharmaBusinessReview = 'pharma_business_review';
     case PharmaVoice = 'pharma_voice';
     case PharmaExec = 'pharma_exec';
     case Geneng = 'geneng';

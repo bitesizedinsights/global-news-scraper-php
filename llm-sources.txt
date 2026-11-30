@@ -1014,7 +1014,6 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `Biospace` ('biospace'); label: BioSpace; language: en; collectors: biopharma
 - `Pharmaphorum` ('pharmaphorum'); label: pharmaphorum; language: en; collectors: biopharma
 - `PharmaceuticalTechnology` ('pharmaceutical_technology'); label: Pharmaceutical Technology; language: en; collectors: biopharma
-- `PharmaBusinessReview` ('pharma_business_review'); label: Pharmaceutical Business Review; language: en; collectors: biopharma
 - `PharmaVoice` ('pharma_voice'); label: PharmaVoice; language: en; collectors: biopharma
 - `PharmaExec` ('pharma_exec'); label: Pharmaceutical Executive; language: en; collectors: biopharma
 - `Geneng` ('geneng'); label: GEN; language: en; collectors: biopharma
