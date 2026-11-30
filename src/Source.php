@@ -1117,6 +1117,9 @@ enum Source: string
     case EsportsAdvocate = 'esports_advocate';
     case InvenGlobal = 'inven_global';
     case EsportsNet = 'esports_net';
+    case HelpNetSecurity = 'help_net_security';
+    case SansIsc = 'sans_isc';
+    case CisaAdvisories = 'cisa_advisories';
 
     /**
      * Display name of the outlet.

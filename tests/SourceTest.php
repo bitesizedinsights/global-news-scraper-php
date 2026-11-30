@@ -9,8 +9,8 @@ use GlobalNewsScraper\SourceMap;
 test('every source value is a snake case key and unique', function () {
     $values = array_map(fn (Source $s) => $s->value, Source::cases());
 
-    expect($values)->toHaveCount(1067)
-        ->and(array_unique($values))->toHaveCount(1067)
+    expect($values)->toHaveCount(1070)
+        ->and(array_unique($values))->toHaveCount(1070)
         ->and(array_filter($values, fn (string $v) => preg_match('/^[a-z0-9_]+$/', $v) !== 1))->toBe([]);
 });
 
@@ -29,6 +29,8 @@ test('every source has a label and at least one collector', function () {
 
 test('overlapping sources list all their collectors', function () {
     expect(Source::LaJornada->collectors())->toBe([Collector::Latam, Collector::Mx])
+        ->and(Source::TheRecord->collectors())
+        ->toBe([Collector::UsTech, Collector::Defense, Collector::Cybersecurity])
         ->and(Source::BbcNews->collectors())->toBe([Collector::Uk]);
 });
 

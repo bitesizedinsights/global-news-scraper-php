@@ -70,6 +70,7 @@ final class SourceLanguages
         'insurance' => SourceGroup::English,
         'marketing' => SourceGroup::English,
         'sports-business' => SourceGroup::English,
+        'cybersecurity' => SourceGroup::English,
     ];
 
     /** @var array<string, SourceGroup> */

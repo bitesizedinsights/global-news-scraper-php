@@ -1277,6 +1277,17 @@ final class SourceMap
             'inven_global',
             'esports_net',
         ],
+        'cybersecurity' => [
+            'the_hacker_news',
+            'securityweek',
+            'the_record',
+            'cyberscoop',
+            'infosecurity_magazine',
+            'help_net_security',
+            'sans_isc',
+            'krebs_on_security',
+            'cisa_advisories',
+        ],
     ];
 
     /** @var array<string, string> */
@@ -2384,5 +2395,8 @@ final class SourceMap
         'esports_advocate' => 'The Esports Advocate',
         'inven_global' => 'Inven Global',
         'esports_net' => 'Esports.net',
+        'help_net_security' => 'Help Net Security',
+        'sans_isc' => 'SANS Internet Storm Center',
+        'cisa_advisories' => 'CISA Advisories',
     ];
 }

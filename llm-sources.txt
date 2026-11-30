@@ -548,7 +548,7 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `PocketgamerBiz` ('pocketgamer_biz'); label: PocketGamer.biz; language: en; collectors: uk-tech
 - `PcGamer` ('pc_gamer'); label: PC Gamer; language: en; collectors: uk-tech
 - `Cybernews` ('cybernews'); label: Cybernews; language: en; collectors: uk-tech
-- `InfosecurityMagazine` ('infosecurity_magazine'); label: Infosecurity Magazine; language: en; collectors: uk-tech
+- `InfosecurityMagazine` ('infosecurity_magazine'); label: Infosecurity Magazine; language: en; collectors: uk-tech, cybersecurity
 - `SecurityJournalUk` ('security_journal_uk'); label: Security Journal UK; language: en; collectors: uk-tech
 - `Cnbc` ('cnbc'); label: CNBC; language: en; collectors: us-finance
 - `SeekingAlpha` ('seeking_alpha'); label: Seeking Alpha; language: en; collectors: us-finance
@@ -613,11 +613,11 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `NetworkWorld` ('network_world'); label: Network World; language: en; collectors: us-tech
 - `CsoOnline` ('cso_online'); label: CSO Online; language: en; collectors: us-tech
 - `Bleepingcomputer` ('bleepingcomputer'); label: BleepingComputer; language: en; collectors: us-tech
-- `KrebsOnSecurity` ('krebs_on_security'); label: Krebs on Security; language: en; collectors: us-tech
-- `TheHackerNews` ('the_hacker_news'); label: The Hacker News; language: en; collectors: us-tech
+- `KrebsOnSecurity` ('krebs_on_security'); label: Krebs on Security; language: en; collectors: us-tech, cybersecurity
+- `TheHackerNews` ('the_hacker_news'); label: The Hacker News; language: en; collectors: us-tech, cybersecurity
 - `DarkReading` ('dark_reading'); label: Dark Reading; language: en; collectors: us-tech
-- `Securityweek` ('securityweek'); label: SecurityWeek; language: en; collectors: us-tech
-- `TheRecord` ('the_record'); label: The Record; language: en; collectors: us-tech, defense
+- `Securityweek` ('securityweek'); label: SecurityWeek; language: en; collectors: us-tech, cybersecurity
+- `TheRecord` ('the_record'); label: The Record; language: en; collectors: us-tech, defense, cybersecurity
 - `IeeeSpectrum` ('ieee_spectrum'); label: IEEE Spectrum; language: en; collectors: us-tech
 - `DigitalTrends` ('digital_trends'); label: Digital Trends; language: en; collectors: us-tech
 - `AndroidAuthority` ('android_authority'); label: Android Authority; language: en; collectors: us-tech
@@ -688,7 +688,7 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `Dronelife` ('dronelife'); label: DroneLife; language: en; collectors: defense
 - `SuasNews` ('suas_news'); label: sUAS News; language: en; collectors: defense
 - `UnmannedAirspace` ('unmanned_airspace'); label: Unmanned Airspace; language: en; collectors: defense
-- `Cyberscoop` ('cyberscoop'); label: CyberScoop; language: en; collectors: defense
+- `Cyberscoop` ('cyberscoop'); label: CyberScoop; language: en; collectors: defense, cybersecurity
 - `IndustrialCyber` ('industrial_cyber'); label: Industrial Cyber; language: en; collectors: defense
 - `EuropeanSpaceflight` ('european_spaceflight'); label: European Spaceflight; language: en; collectors: defense
 - `TheCyberwire` ('the_cyberwire'); label: The CyberWire; language: en; collectors: defense
@@ -1072,4 +1072,7 @@ One line per source: `CaseName` ('input key'); `label` is the display name, `lan
 - `EsportsAdvocate` ('esports_advocate'); label: The Esports Advocate; language: en; collectors: sports-business
 - `InvenGlobal` ('inven_global'); label: Inven Global; language: en; collectors: sports-business
 - `EsportsNet` ('esports_net'); label: Esports.net; language: en; collectors: sports-business
+- `HelpNetSecurity` ('help_net_security'); label: Help Net Security; language: en; collectors: cybersecurity
+- `SansIsc` ('sans_isc'); label: SANS Internet Storm Center; language: en; collectors: cybersecurity
+- `CisaAdvisories` ('cisa_advisories'); label: CISA Advisories; language: en; collectors: cybersecurity
 <!-- llm:end sources -->
