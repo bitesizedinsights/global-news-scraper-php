@@ -18,6 +18,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
+- Results are read from the dataset in pages of 1000 items instead of one request, in `scrape()` and `results()`. Each page has its own request timeout and retries; after the first page none is started once the run's deadline has passed, and a page that cannot be read fails the whole collector without partial articles.
 - `llm.txt` has a fixed outline; its API, DTO, enum, `Config` and exception reference is generated from the code (`composer llm`) and `composer check` fails when it is out of date.
 - `Article::fromArray()` no longer throws when an add-on field is not an object or array; the field is read as null.
 - Exception messages no longer embed Guzzle's message, so they contain no request URL, query string or raw response body. They are built from the HTTP status and the Apify error `type` and `message` (`Apify API request failed (HTTP 502): type: message`, generic without a parsable body), transport failures read `Apify API request failed: connection error|timed out (ClassName)`, 429 reads `Apify API rate limit reached (retry after N seconds)` (before: `Rate limit exceeded`). `CollectorError` messages change accordingly (before: `API request failed with status 500: ...`).

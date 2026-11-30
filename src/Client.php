@@ -53,6 +53,9 @@ final class Client
     /** Longest wait Apify allows per request. */
     private const MAX_WAIT_SECONDS = 60;
 
+    /** Dataset items asked for per request when reading results. */
+    private const DATASET_PAGE_SIZE = 1000;
+
     private readonly Config $config;
 
     private readonly ClientInterface $http;
@@ -496,6 +499,9 @@ final class Client
     }
 
     /**
+     * Reads all items of a dataset in pages. Each page is a request of its own, with its own retries. After the first
+     * page none is started once the deadline has passed. A failed page fails the whole read: never partial results.
+     *
      * @return PromiseInterface Resolves to `list<Article>`; rejects with an `ApiException`.
      */
     private function readDataset(
@@ -504,11 +510,50 @@ final class Client
         float $deadline,
         ?string $runId,
     ): PromiseInterface {
-        return $this->request('GET', "/datasets/{$datasetId}/items", [
-            'query' => ['format' => 'json'],
-            'deadline' => $deadline,
-            'run_id' => $runId,
-        ])->then(fn (array $items): array => $this->articles($collector, $items, $runId));
+        return Coroutine::of(function () use ($collector, $datasetId, $deadline, $runId) {
+            $articles = [];
+            $offset = 0;
+
+            do {
+                if ($offset > 0 && microtime(true) >= $deadline) {
+                    throw new ApiException('Reading the dataset did not finish in time', 0, null, $runId);
+                }
+
+                $page = null;
+                $items = yield $this->request('GET', "/datasets/{$datasetId}/items", [
+                    'query' => ['format' => 'json', 'offset' => $offset, 'limit' => self::DATASET_PAGE_SIZE],
+                    'deadline' => $deadline,
+                    'run_id' => $runId,
+                    'on_response' => static function (ResponseInterface $response) use (&$page): void {
+                        $page = $response;
+                    },
+                ]);
+
+                array_push($articles, ...$this->articles($collector, $items, $runId, $offset));
+
+                // Apify may lower the limit; the next page starts after the window it really covered
+                $limit = $this->paginationHeader($page, 'Limit');
+                $step = $limit !== null && $limit > 0
+                    ? min($limit, self::DATASET_PAGE_SIZE)
+                    : self::DATASET_PAGE_SIZE;
+                $offset += $step;
+                $total = $this->paginationHeader($page, 'Total');
+
+                // A short or empty page is the end only if the total does not reach further (Apify may leave items
+                // out of a page). A full page is always followed by another one: the total may lag behind.
+                $more = count($items) === $step || ($total !== null && $offset < $total);
+            } while ($more);
+
+            yield Create::promiseFor($articles);
+        });
+    }
+
+    /** A numeric `X-Apify-Pagination-*` response header, or null when it is missing or invalid. */
+    private function paginationHeader(?ResponseInterface $response, string $name): ?int
+    {
+        $value = $response?->getHeaderLine("X-Apify-Pagination-{$name}") ?? '';
+
+        return ctype_digit($value) ? (int) $value : null;
     }
 
     /**
@@ -1110,9 +1155,10 @@ final class Client
 
     /**
      * @param  array<mixed>  $items
+     * @param  int  $offset  Position of the first item in the dataset, for the error message.
      * @return list<Article>
      */
-    private function articles(Collector $collector, array $items, ?string $runId): array
+    private function articles(Collector $collector, array $items, ?string $runId, int $offset): array
     {
         $articles = [];
 
@@ -1124,7 +1170,9 @@ final class Client
 
                 $articles[] = Article::fromArray($item, $collector->value);
             } catch (InvalidArgumentException $e) {
-                throw new ApiException("Invalid dataset item at index {$index}: ".$e->getMessage(), 0, $e, $runId);
+                $position = $offset + $index;
+
+                throw new ApiException("Invalid dataset item at index {$position}: ".$e->getMessage(), 0, $e, $runId);
             }
         }
 
@@ -1177,7 +1225,14 @@ final class Client
         $deadline = $options['deadline'] ?? null;
         $onRetrySkipped = $options['on_retry_skipped'] ?? null;
         $runId = $options['run_id'] ?? null;
-        unset($options['retry'], $options['deadline'], $options['on_retry_skipped'], $options['run_id']);
+        $onResponse = $options['on_response'] ?? null;
+        unset(
+            $options['retry'],
+            $options['deadline'],
+            $options['on_retry_skipped'],
+            $options['run_id'],
+            $options['on_response'],
+        );
         $url = rtrim($this->config->baseUrl, '/').$path;
 
         $request = function () use (
@@ -1190,6 +1245,7 @@ final class Client
             $deadline,
             $onRetrySkipped,
             $runId,
+            $onResponse,
         ) {
             for ($attempt = 0; ; $attempt++) {
                 $options['timeout'] = $this->retrier->requestTimeout($baseTimeout, $deadline);
@@ -1224,6 +1280,10 @@ final class Client
                     }
 
                     throw $this->failure($e, null, $runId);
+                }
+
+                if ($onResponse !== null) {
+                    $onResponse($response);
                 }
 
                 yield Create::promiseFor($decoded);

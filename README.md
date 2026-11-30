@@ -495,6 +495,8 @@ $client = (new Client(new Config(maxConcurrency: 3, timeout: 1200)))->setApifyKe
 | `retryMaxDelay` | 30.0 | Longest wait before a retry. |
 | `baseUrl` | `https://api.apify.com/v2` | Apify API base URL. |
 
+Results are read from each run's dataset in pages of 1,000 items (`limit` and `offset`), so a large result (`limit: 10000` or `0`) does not have to arrive in one response. Each page is a request of its own, with its own `requestTimeout` and retries. All pages share the time limit of the run (see [Retries and Backoff](#retries-and-backoff)): after the first page, none is started once it has passed. If a page cannot be read, the collector gets a `CollectorError` and none of its articles are returned; when the run succeeded, `results($error->runId)` reads it again without a new run. The merged result is still held in memory.
+
 ### Run Timeout
 
 Every collector run is started with the Apify `timeout` query parameter (seconds), so the platform stops the run when the client has given up instead of letting it run to the Actor's own limit and bill. By default the value is `Config::$timeout` (900 s). Set `Config::$runTimeout` to use another value, or `0` to send nothing and keep the Actor's own default. `scrape()` takes a last optional argument `runTimeout` that overrides the config for one call (`0` again means the Actor default); negative values throw. The parameter is only sent on the run-start request (`POST /acts/{id}/runs`), never when polling, aborting or reading datasets, and it is separate from `requestTimeout`, the HTTP timeout of a single request.
